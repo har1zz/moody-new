@@ -1,0 +1,30 @@
+<!-- Period dialog -->
+<div class="dlg-back" id="periodDlg" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="pdTitle">
+    <h3 id="pdTitle">Log a period</h3>
+    <p class="sub" id="pdSub"></p>
+    <div class="auth-msg err" id="pd-err" hidden role="alert"></div>
+    <div class="form-group">
+      <label class="form-label" for="pd-start">First day of period</label>
+      <input class="form-input" id="pd-start" type="date">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="pd-end">Last day (optional)</label>
+      <input class="form-input" id="pd-end" type="date">
+    </div>
+    <div class="dlg-actions">
+      <button class="btn danger-btn" type="button" id="pdDelete" onclick="deletePeriodNow()" hidden>Remove</button>
+      <button class="btn btn-ghost" type="button" onclick="closePeriodDialog()">Cancel</button>
+      <button class="btn btn-primary" type="button" id="pdSave" onclick="savePeriod()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Info dialog (About / Privacy / Security) -->
+<div class="dlg-back" id="infoDlg" hidden onclick="if(event.target===this)closeInfo()">
+  <div class="dlg info-dlg" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <h3 id="infoTitle"></h3>
+    <div class="info-body" id="infoBody"></div>
+    <div class="dlg-actions"><button class="btn btn-primary" type="button" id="infoClose" onclick="closeInfo()">Close</button></div>
+  </div>
+</div>

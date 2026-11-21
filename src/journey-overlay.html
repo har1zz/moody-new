@@ -1,0 +1,138 @@
+<!-- ============================================ 3D CYCLE JOURNEY OVERLAY ============================================ -->
+<div class="jv" id="journeyOverlay" role="dialog" aria-modal="true" aria-labelledby="jvTitle" hidden>
+  <header class="jv-top">
+    <div class="jv-brand">
+      <span class="jv-title" id="jvTitle">Cycle Journey</span>
+      <span class="jv-tag">Educational model</span>
+    </div>
+    <nav class="jv-tabs" role="tablist" aria-label="Cycle journey sections">
+      <button type="button" role="tab" id="jvtab-journey" aria-selected="true" aria-controls="jvp-journey" data-tab="journey">Cycle journey</button>
+      <button type="button" role="tab" id="jvtab-anatomy" aria-selected="false" aria-controls="jvp-anatomy" data-tab="anatomy" tabindex="-1">Anatomy</button>
+      <button type="button" role="tab" id="jvtab-story" aria-selected="false" aria-controls="jvp-story" data-tab="story" tabindex="-1">Phases</button>
+      <button type="button" role="tab" id="jvtab-hormones" aria-selected="false" aria-controls="jvp-hormones" data-tab="hormones" tabindex="-1">Hormones</button>
+      <button type="button" role="tab" id="jvtab-quiz" aria-selected="false" aria-controls="jvp-quiz" data-tab="quiz" tabindex="-1">Test yourself</button>
+    </nav>
+    <button type="button" class="jv-close" id="jvClose" aria-label="Close the 3D cycle journey">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+    </button>
+  </header>
+
+  <div class="jv-body">
+    <!-- STAGE -->
+    <section class="jv-stage" aria-label="3D model and day controls">
+      <div class="jv-canvas-wrap" id="jvCanvasWrap">
+        <canvas id="jvCanvas" role="img" aria-label="Interactive 3D cutaway model of the uterus, fallopian tubes and ovaries. Drag to rotate, scroll or pinch to zoom." aria-describedby="jvAlt"></canvas>
+        <div class="jv-hotspots" id="jvHotspots" hidden></div>
+        <div class="jv-tip" id="jvTip" hidden></div>
+        <div class="jv-daybadge" aria-hidden="true"><b id="jvBadgeDay">Day 1</b><span id="jvBadgePhase">Menstrual phase</span></div>
+        <div class="jv-pop" id="jvPop" hidden></div>
+        <div class="jv-loading" id="jvLoading">Loading 3D model…</div>
+        <div class="jv-fallback" id="jvFallback" hidden></div>
+        <div class="jv-tools" role="group" aria-label="Camera and display">
+          <button type="button" data-view="overview">Full view</button>
+          <button type="button" data-view="uterus">Uterus</button>
+          <button type="button" data-view="ovary">Ovary</button>
+          <button type="button" data-view="side">Side</button>
+          <button type="button" id="jvMode" aria-pressed="false">See-through</button>
+          <button type="button" id="jvMotion" aria-pressed="true">Motion on</button>
+        </div>
+        <div class="jv-hint" id="jvHint" aria-hidden="true">Drag to rotate · scroll or pinch to zoom · tap an organ</div>
+      </div>
+      <p class="sr-only" id="jvAlt" aria-live="polite"></p>
+
+      <div class="jv-controls">
+        <div class="jv-play" role="group" aria-label="Playback">
+          <button type="button" class="jv-pbtn jv-pbtn-main" id="jvPlay" aria-label="Play the cycle animation">
+            <svg class="jv-ic-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
+            <svg class="jv-ic-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" hidden><rect x="6" y="4" width="4.5" height="16" rx="1"/><rect x="13.5" y="4" width="4.5" height="16" rx="1"/></svg>
+          </button>
+          <button type="button" class="jv-pbtn" id="jvReplay" aria-label="Replay from day 1">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 10 9 10"/></svg>
+            <span>Replay</span>
+          </button>
+          <button type="button" class="jv-pbtn" id="jvReset" aria-label="Reset to day 1 and the default view">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6"/><path d="M20 20v-6h-6"/><path d="M20 10A8 8 0 0 0 6.3 6.3L4 10"/><path d="M4 14a8 8 0 0 0 13.7 3.7L20 14"/></svg>
+            <span>Reset</span>
+          </button>
+        </div>
+        <div class="jv-slider-wrap">
+          <div class="jv-slider-top">
+            <span class="jv-daylabel" id="jvDayLabel">Day 1</span>
+            <span class="jv-modelnote">Illustrative 28-day model</span>
+          </div>
+          <div class="jv-track">
+            <div class="jv-bands" id="jvBands" aria-hidden="true"></div>
+            <input type="range" id="jvSlider" min="1" max="28.99" step="0.01" value="1" aria-label="Day of the illustrative 28-day cycle" aria-valuetext="Day 1, menstrual phase">
+          </div>
+          <div class="jv-checks" id="jvChecks" role="group" aria-label="Jump to a checkpoint"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL -->
+    <aside class="jv-panel" id="jvPanel">
+      <div class="jv-warn" role="note">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <p><strong>An educational example, not your cycle.</strong> This 28-day timeline is a teaching model. Cycle length and ovulation timing vary between people and between cycles, and day 14 is not everyone's ovulation day. Nothing here is a prediction or medical advice.</p>
+      </div>
+
+      <!-- Journey -->
+      <div class="jv-pane" id="jvp-journey" role="tabpanel" aria-labelledby="jvtab-journey">
+        <div class="jv-phase-chip" id="jvPhaseChip"></div>
+        <h2 class="jv-h2" id="jvStageTitle"></h2>
+        <h3 class="jv-h3">What's happening</h3>
+        <p class="jv-p" id="jvHappening"></p>
+        <h3 class="jv-h3">Organs involved</h3>
+        <div class="jv-chips" id="jvOrgans"></div>
+        <h3 class="jv-h3">Hormonal activity</h3>
+        <p class="jv-p" id="jvHormonesTxt"></p>
+        <div class="jv-bars" id="jvBars" aria-label="Relative hormone levels on this day (illustrative)"></div>
+        <h3 class="jv-h3">Some people may notice <span class="jv-possible">possibilities, not universal</span></h3>
+        <ul class="jv-list" id="jvExp"></ul>
+        <p class="jv-fine">Experiences vary widely. Many people notice none of these, and having them does not mean anything is wrong. Talk to a healthcare professional about symptoms that worry you.</p>
+      </div>
+
+      <!-- Anatomy -->
+      <div class="jv-pane" id="jvp-anatomy" role="tabpanel" aria-labelledby="jvtab-anatomy" hidden>
+        <h2 class="jv-h2">Explore the anatomy</h2>
+        <p class="jv-p">Rotate and zoom the model, then tap or hover an organ or one of the glowing markers. You can also choose from the list below.</p>
+        <div class="jv-organ-list" id="jvOrganList"></div>
+        <div class="jv-organ-card" id="jvOrganCard" aria-live="polite"></div>
+        <p class="jv-fine">Schematic illustration, not to scale. Sizes and shapes vary between people.</p>
+      </div>
+
+      <!-- Story / phases -->
+      <div class="jv-pane" id="jvp-story" role="tabpanel" aria-labelledby="jvtab-story" hidden>
+        <h2 class="jv-h2">The four phases</h2>
+        <p class="jv-p">Scroll through the story and the 3D model follows along, or pick a phase to play it.</p>
+        <div class="jv-chips jv-phase-jump" id="jvPhaseJump" role="group" aria-label="Jump to a phase"></div>
+        <div id="jvStory"></div>
+        <section class="jv-compare" aria-labelledby="jvCmpTitle">
+          <h3 class="jv-h3" id="jvCmpTitle">Uterine lining: before &amp; after</h3>
+          <p class="jv-p">Compare how the lining changes between two days of the illustrative cycle. Thickness is shown qualitatively, not in millimetres.</p>
+          <div class="jv-cmp-controls">
+            <label>Before <select id="jvCmpA"></select></label>
+            <label>After <select id="jvCmpB"></select></label>
+          </div>
+          <div class="jv-cmp-grid" id="jvCmpGrid"></div>
+        </section>
+      </div>
+
+      <!-- Hormones -->
+      <div class="jv-pane" id="jvp-hormones" role="tabpanel" aria-labelledby="jvtab-hormones" hidden>
+        <h2 class="jv-h2">Hormones across the cycle</h2>
+        <p class="jv-p">Choose a hormone to highlight its pattern. The marker follows the day you have selected.</p>
+        <div class="jv-chips" id="jvHormoneSel" role="group" aria-label="Choose a hormone"></div>
+        <div class="jv-chart-wrap"><svg id="jvChart" viewBox="0 0 560 270" role="img" aria-labelledby="jvChartT jvChartD"></svg></div>
+        <div class="jv-hcard" id="jvHCard" aria-live="polite"></div>
+        <p class="jv-fine"><strong>Educational illustration of typical patterns, not measurements of your actual hormone levels.</strong> The vertical axis shows relative level, not a lab value. Real levels vary widely between people and between cycles.</p>
+      </div>
+
+      <!-- Quiz -->
+      <div class="jv-pane" id="jvp-quiz" role="tabpanel" aria-labelledby="jvtab-quiz" hidden>
+        <h2 class="jv-h2">Test yourself</h2>
+        <div id="jvQuiz"></div>
+      </div>
+    </aside>
+  </div>
+</div>

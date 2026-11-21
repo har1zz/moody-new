@@ -1,0 +1,2279 @@
+<!-- CycleWise — Premium Menstrual Health Platform -->
+<title>CycleWise</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<style>
+/* ============================================================
+   DESIGN SYSTEM — CycleWise
+   Layout: Layered surface system; full-bleed sections;
+           sticky nav; modal overlays for app views
+   ============================================================ */
+:root {
+  /* Color tokens — light */
+  --bg:        #FAF8F5;
+  --bg-2:      #F3F0EB;
+  --bg-3:      #EDE7DE;
+  --surface:   #FFFFFF;
+  --surface-2: #F7F4F0;
+  --border:    #E4DDD4;
+  --border-2:  #D4CAC0;
+
+  --fg:        #2A2420;
+  --fg-2:      #5C4E44;
+  --fg-3:      #8C7A6E;
+  --fg-inv:    #FAF8F5;
+
+  --plum:      #7B5EA7;
+  --plum-soft: #C4B0DC;
+  --plum-bg:   #F0EBF7;
+  --rose:      #C4717A;
+  --rose-soft: #EBC0C4;
+  --rose-bg:   #FBF0F1;
+  --sage:      #6A8C72;
+  --sage-soft: #B4CDB8;
+  --sage-bg:   #EDF4EE;
+  --terra:     #B8744A;
+  --terra-soft:#DFB89A;
+  --terra-bg:  #FBF2EC;
+  --lavender:  #8B7BAC;
+  --lav-bg:    #F2EFF8;
+
+  /* Semantic */
+  --accent:    var(--plum);
+  --accent-soft: var(--plum-soft);
+  --accent-bg: var(--plum-bg);
+  --menstrual: var(--rose);
+  --follicular: var(--terra);
+  --ovulation: var(--sage);
+  --luteal:    var(--lavender);
+
+  /* Type */
+  --font-display: 'Cormorant Garamond', 'Georgia', serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+  --font-mono:    'DM Mono', 'Courier New', monospace;
+
+  /* Spacing */
+  --radius-sm:  6px;
+  --radius:     12px;
+  --radius-lg:  20px;
+  --radius-xl:  32px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(42,36,32,0.08), 0 1px 2px rgba(42,36,32,0.06);
+  --shadow:    0 4px 16px rgba(42,36,32,0.10), 0 2px 6px rgba(42,36,32,0.06);
+  --shadow-lg: 0 12px 40px rgba(42,36,32,0.14), 0 4px 12px rgba(42,36,32,0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #1A1612;
+    --bg-2:      #221E19;
+    --bg-3:      #2C2620;
+    --surface:   #252018;
+    --surface-2: #2E2820;
+    --border:    #3D3429;
+    --border-2:  #4E4238;
+    --fg:        #F0EBE4;
+    --fg-2:      #C4B4A4;
+    --fg-3:      #8C7A6E;
+    --fg-inv:    #1A1612;
+    --plum:      #BFA3DC;
+    --plum-soft: #7B5EA7;
+    --plum-bg:   #2A2235;
+    --rose:      #DFA0A8;
+    --rose-soft: #8C4E56;
+    --rose-bg:   #2E1E22;
+    --sage:      #9DC4A4;
+    --sage-soft: #4A7054;
+    --sage-bg:   #1E2D22;
+    --terra:     #DFA87A;
+    --terra-soft:#8C5832;
+    --terra-bg:  #2E2018;
+    --lavender:  #BAB0D4;
+    --lav-bg:    #252035;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow:    0 4px 16px rgba(0,0,0,0.4);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:        #1A1612;
+  --bg-2:      #221E19;
+  --bg-3:      #2C2620;
+  --surface:   #252018;
+  --surface-2: #2E2820;
+  --border:    #3D3429;
+  --border-2:  #4E4238;
+  --fg:        #F0EBE4;
+  --fg-2:      #C4B4A4;
+  --fg-3:      #8C7A6E;
+  --fg-inv:    #1A1612;
+  --plum:      #BFA3DC;
+  --plum-soft: #7B5EA7;
+  --plum-bg:   #2A2235;
+  --rose:      #DFA0A8;
+  --rose-soft: #8C4E56;
+  --rose-bg:   #2E1E22;
+  --sage:      #9DC4A4;
+  --sage-soft: #4A7054;
+  --sage-bg:   #1E2D22;
+  --terra:     #DFA87A;
+  --terra-soft:#8C5832;
+  --terra-bg:  #2E2018;
+  --lavender:  #BAB0D4;
+  --lav-bg:    #252035;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow:    0 4px 16px rgba(0,0,0,0.4);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.5);
+  color-scheme: dark;
+}
+
+/* ============================================================ RESET */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+a { color: inherit; text-decoration: none; }
+
+/* ============================================================ TYPOGRAPHY */
+.display { font-family: var(--font-display); }
+h1, h2, h3, h4 { text-wrap: balance; }
+
+/* ============================================================ UTILITY */
+.gutter {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.container { max-width: 1200px; margin: 0 auto; width: 100%; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+[hidden] { display: none !important; }
+
+/* ============================================================ VIEWS */
+.view { display: none; min-height: 100vh; }
+.view.active { display: block; }
+
+/* ============================================================ NAV */
+.site-nav {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(250,248,245,0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s;
+}
+:root[data-theme="dark"] .site-nav,
+@media (prefers-color-scheme: dark) { .site-nav { background: rgba(26,22,18,0.92); } }
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 14px;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--fg);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-logo-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-logo-icon svg { width: 18px; height: 18px; fill: white; }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--fg-2);
+  transition: color 0.2s;
+  letter-spacing: 0.01em;
+}
+.nav-links a:hover { color: var(--fg); }
+.nav-cta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+}
+.btn-ghost {
+  color: var(--fg-2);
+  background: transparent;
+}
+.btn-ghost:hover { color: var(--fg); background: var(--bg-2); }
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: var(--shadow); }
+.btn-outline {
+  border: 1.5px solid var(--border-2);
+  color: var(--fg-2);
+  background: var(--surface);
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+.btn-lg { padding: 14px 28px; font-size: 1rem; border-radius: var(--radius); }
+.nav-mobile-menu { display: none; padding: 8px; color: var(--fg-2); }
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-cta .btn-ghost { display: none; }
+  .nav-mobile-menu { display: flex; }
+}
+
+/* ============================================================ LANDING — HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 100px);
+  padding-bottom: 80px;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.3;
+}
+.hero-orb-1 { width: 600px; height: 600px; background: var(--plum-soft); top: -200px; right: -100px; }
+.hero-orb-2 { width: 400px; height: 400px; background: var(--rose-soft); bottom: -100px; left: -50px; }
+.hero-orb-3 { width: 300px; height: 300px; background: var(--sage-soft); top: 40%; left: 50%; transform: translate(-50%,-50%); }
+.hero-content { position: relative; z-index: 1; max-width: 760px; }
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--plum-bg);
+  color: var(--plum);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 100px;
+  margin-bottom: 24px;
+  border: 1px solid var(--plum-soft);
+}
+.hero-eyebrow-dot { width: 6px; height: 6px; background: var(--plum); border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  margin-bottom: 24px;
+}
+.hero h1 em { font-style: italic; color: var(--accent); }
+.hero-sub {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: var(--fg-2);
+  line-height: 1.6;
+  max-width: 540px;
+  margin: 0 auto 40px;
+  font-weight: 300;
+}
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 64px;
+}
+.hero-trust {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.hero-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  color: var(--fg-3);
+  font-weight: 500;
+}
+.hero-trust-item svg { width: 16px; height: 16px; color: var(--sage); }
+
+/* ============================================================ LANDING — CYCLE PREVIEW */
+.cycle-preview-section {
+  background: var(--bg-2);
+  padding: 80px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  margin-bottom: 16px;
+  text-wrap: balance;
+}
+.section-sub {
+  font-size: 1.0625rem;
+  color: var(--fg-2);
+  line-height: 1.65;
+  font-weight: 300;
+  max-width: 540px;
+}
+
+/* Phase Cards */
+.phases-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 48px;
+}
+.phase-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  cursor: pointer;
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.phase-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--phase-color, var(--accent));
+}
+.phase-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--border-2); }
+.phase-card.active { background: var(--phase-bg, var(--plum-bg)); border-color: var(--phase-color, var(--accent)); }
+.phase-icon { width: 44px; height: 44px; border-radius: var(--radius); background: var(--phase-bg, var(--plum-bg)); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+.phase-day { font-size: 0.75rem; color: var(--fg-3); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+.phase-name { font-family: var(--font-display); font-size: 1.3rem; font-weight: 500; color: var(--fg); margin-bottom: 8px; }
+.phase-desc { font-size: 0.875rem; color: var(--fg-2); line-height: 1.55; }
+
+/* ============================================================ LANDING — FEATURES */
+.features-section { padding: 96px 0; }
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 56px;
+}
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  transition: box-shadow 0.25s;
+}
+.feature-card:hover { box-shadow: var(--shadow); }
+.feature-icon {
+  width: 48px; height: 48px;
+  background: var(--accent-bg);
+  border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+}
+.feature-icon svg { width: 24px; height: 24px; color: var(--accent); }
+.feature-card h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 500; color: var(--fg); margin-bottom: 10px; }
+.feature-card p { font-size: 0.9375rem; color: var(--fg-2); line-height: 1.6; }
+
+/* ============================================================ LANDING — PARTNER */
+.partner-section {
+  background: var(--bg-2);
+  padding: 80px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.partner-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+@media (max-width: 768px) { .partner-inner { grid-template-columns: 1fr; gap: 40px; } }
+.partner-visual {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  box-shadow: var(--shadow);
+}
+.partner-tips { display: flex; flex-direction: column; gap: 12px; }
+.partner-tip {
+  display: flex; align-items: flex-start; gap: 14px;
+  background: var(--bg-2); border-radius: var(--radius); padding: 16px 18px;
+  border: 1px solid var(--border);
+}
+.partner-tip-icon { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.1rem; }
+.partner-tip-text { font-size: 0.875rem; color: var(--fg-2); line-height: 1.55; }
+.partner-tip-text strong { display: block; color: var(--fg); font-weight: 500; margin-bottom: 2px; }
+
+/* ============================================================ LANDING — CTA */
+.cta-section {
+  padding: 96px 0;
+  text-align: center;
+}
+.cta-box {
+  background: var(--accent);
+  border-radius: var(--radius-xl);
+  padding: 72px 48px;
+  position: relative;
+  overflow: hidden;
+}
+.cta-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(255,255,255,0.1) 0%, transparent 60%);
+}
+.cta-box h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 500;
+  color: white;
+  margin-bottom: 16px;
+  position: relative;
+}
+.cta-box p { font-size: 1.0625rem; color: rgba(255,255,255,0.8); margin-bottom: 36px; position: relative; }
+.btn-white { background: white; color: var(--accent); font-weight: 600; }
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+
+/* ============================================================ AUTH VIEWS */
+.auth-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(env(safe-area-inset-top, 0px) + 80px) max(24px, env(safe-area-inset-left, 0px)) max(40px, env(safe-area-inset-bottom, 0px));
+  background: var(--bg);
+}
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 48px 40px;
+  box-shadow: var(--shadow-lg);
+}
+@media (max-width: 480px) { .auth-card { padding: 36px 24px; } }
+.auth-logo { text-align: center; margin-bottom: 32px; }
+.auth-logo .logo-mark { width: 52px; height: 52px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
+.auth-logo .logo-mark svg { width: 28px; height: 28px; fill: white; }
+.auth-logo h1 { font-family: var(--font-display); font-size: 1.75rem; font-weight: 500; }
+.auth-logo p { font-size: 0.875rem; color: var(--fg-3); margin-top: 4px; }
+.form-group { margin-bottom: 20px; }
+.form-label { display: block; font-size: 0.8125rem; font-weight: 500; color: var(--fg-2); margin-bottom: 7px; letter-spacing: 0.01em; }
+.form-input {
+  width: 100%;
+  padding: 11px 14px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+  color: var(--fg);
+  font-family: var(--font-body);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+.form-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-bg); }
+.form-hint { font-size: 0.8rem; color: var(--fg-3); margin-top: 5px; }
+.auth-divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; }
+.auth-divider span { font-size: 0.8rem; color: var(--fg-3); white-space: nowrap; }
+.auth-divider hr { flex: 1; border: none; border-top: 1px solid var(--border); }
+.auth-switch { text-align: center; font-size: 0.875rem; color: var(--fg-2); margin-top: 20px; }
+.auth-switch a { color: var(--accent); font-weight: 500; cursor: pointer; }
+.btn-full { width: 100%; justify-content: center; }
+.privacy-note { font-size: 0.8rem; color: var(--fg-3); text-align: center; margin-top: 16px; display: flex; align-items: center; gap: 6px; justify-content: center; }
+.privacy-note svg { width: 13px; height: 13px; }
+
+/* ============================================================ ONBOARDING */
+.onboard-wrap {
+  min-height: 100vh;
+  padding: calc(env(safe-area-inset-top, 0px) + 72px) max(24px, env(safe-area-inset-left, 0px)) max(40px, env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+}
+.onboard-card {
+  width: 100%; max-width: 560px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 48px 40px;
+  box-shadow: var(--shadow-lg);
+}
+.onboard-step { display: none; }
+.onboard-step.active { display: block; }
+.onboard-progress { display: flex; gap: 6px; margin-bottom: 36px; }
+.progress-dot { height: 4px; border-radius: 2px; flex: 1; background: var(--border); transition: background 0.3s; }
+.progress-dot.done { background: var(--accent); }
+.progress-dot.current { background: var(--accent); opacity: 0.5; }
+.onboard-eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.onboard-title { font-family: var(--font-display); font-size: 1.75rem; font-weight: 500; color: var(--fg); margin-bottom: 10px; }
+.onboard-sub { font-size: 0.9375rem; color: var(--fg-2); line-height: 1.6; margin-bottom: 32px; }
+.onboard-why { font-size: 0.8125rem; color: var(--fg-3); background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 24px; display: flex; gap: 8px; align-items: flex-start; }
+.onboard-why svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 1px; color: var(--fg-3); }
+.onboard-actions { display: flex; gap: 10px; justify-content: space-between; align-items: center; margin-top: 32px; }
+.onboard-skip { font-size: 0.875rem; color: var(--fg-3); cursor: pointer; }
+.onboard-skip:hover { color: var(--fg-2); }
+.radio-group { display: flex; flex-direction: column; gap: 10px; }
+.radio-opt {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+.radio-opt:hover { border-color: var(--accent); background: var(--accent-bg); }
+.radio-opt.selected { border-color: var(--accent); background: var(--accent-bg); }
+.radio-opt input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+.radio-opt-label { font-size: 0.9375rem; color: var(--fg); font-weight: 400; }
+
+/* ============================================================ DASHBOARD */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+}
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  bottom: 0;
+  left: env(safe-area-inset-left, 0px);
+  overflow-y: auto;
+  z-index: 50;
+}
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 20px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+.sidebar-logo-icon { width: 32px; height: 32px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.sidebar-logo-icon svg { width: 18px; height: 18px; fill: white; }
+.sidebar-nav { flex: 1; padding: 16px 12px; }
+.sidebar-section-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-3); padding: 0 10px; margin-bottom: 6px; margin-top: 20px; }
+.sidebar-section-label:first-child { margin-top: 0; }
+.sidebar-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--fg-2);
+  cursor: pointer;
+  transition: all 0.15s;
+  border: 1px solid transparent;
+}
+.sidebar-item:hover { background: var(--bg-2); color: var(--fg); }
+.sidebar-item.active { background: var(--accent-bg); color: var(--accent); border-color: var(--plum-soft); }
+.sidebar-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+.sidebar-item .badge { margin-left: auto; background: var(--accent); color: white; border-radius: 100px; font-size: 0.7rem; font-weight: 600; padding: 2px 7px; }
+.sidebar-footer {
+  padding: 16px 12px;
+  border-top: 1px solid var(--border);
+}
+.user-chip {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.user-chip:hover { background: var(--bg-2); }
+.user-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8125rem; font-weight: 600; color: white;
+  flex-shrink: 0;
+}
+.user-info { flex: 1; min-width: 0; }
+.user-name { font-size: 0.875rem; font-weight: 500; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-role { font-size: 0.75rem; color: var(--fg-3); }
+
+.app-main {
+  flex: 1;
+  margin-left: 260px;
+  padding: 32px max(32px, env(safe-area-inset-right, 0px)) 60px max(32px, env(safe-area-inset-left, 0px));
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+  .sidebar.open { transform: none; }
+  .app-main { margin-left: 0; }
+}
+
+.page-panel { display: none; }
+.page-panel.active { display: block; }
+
+/* ============================================================ DASHBOARD — MY CYCLE */
+.dash-header { margin-bottom: 32px; }
+.dash-header h1 { font-family: var(--font-display); font-size: 2rem; font-weight: 500; color: var(--fg); }
+.dash-header p { font-size: 0.9375rem; color: var(--fg-2); margin-top: 4px; }
+
+/* Cycle status ring */
+.cycle-hero {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 32px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 36px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+@media (max-width: 600px) { .cycle-hero { grid-template-columns: 1fr; gap: 24px; } }
+.cycle-ring-wrap { position: relative; width: 160px; height: 160px; flex-shrink: 0; }
+.cycle-ring-svg { width: 160px; height: 160px; transform: rotate(-90deg); }
+.cycle-ring-track { fill: none; stroke: var(--border); stroke-width: 10; }
+.cycle-ring-fill { fill: none; stroke: var(--accent); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 1s ease; }
+.cycle-ring-center {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+}
+.cycle-day-num { font-family: var(--font-display); font-size: 2.25rem; font-weight: 500; line-height: 1; color: var(--fg); }
+.cycle-day-label { font-size: 0.75rem; color: var(--fg-3); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 2px; }
+.cycle-info h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; color: var(--fg); margin-bottom: 8px; }
+.cycle-info p { font-size: 0.9375rem; color: var(--fg-2); line-height: 1.6; margin-bottom: 16px; }
+.cycle-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.cycle-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px;
+  background: var(--bg-2); border: 1px solid var(--border);
+  border-radius: 100px; font-size: 0.8125rem; color: var(--fg-2); font-weight: 500;
+}
+.cycle-tag-dot { width: 7px; height: 7px; border-radius: 50%; }
+.confidence-label {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em;
+  padding: 3px 10px; border-radius: 100px;
+  background: var(--sage-bg); color: var(--sage); border: 1px solid var(--sage-soft);
+}
+
+/* Stats row */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 20px;
+  box-shadow: var(--shadow-sm);
+}
+.stat-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-3); margin-bottom: 8px; }
+.stat-value { font-family: var(--font-display); font-size: 1.75rem; font-weight: 500; color: var(--fg); line-height: 1; font-variant-numeric: tabular-nums; }
+.stat-sub { font-size: 0.8125rem; color: var(--fg-3); margin-top: 4px; }
+
+/* Phase timeline */
+.phase-timeline {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+.timeline-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.timeline-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 500; }
+.phase-bar {
+  display: grid;
+  grid-template-columns: 5fr 9fr 3fr 11fr;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+.phase-seg {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  color: white; cursor: pointer; transition: opacity 0.2s; position: relative;
+}
+.phase-seg:hover { opacity: 0.85; }
+.phase-seg.menstrual { background: var(--rose); }
+.phase-seg.follicular { background: var(--terra); }
+.phase-seg.ovulation { background: var(--sage); }
+.phase-seg.luteal { background: var(--lavender); }
+.phase-pointer {
+  display: flex; align-items: center; justify-content: center;
+  gap: 6px; margin-top: 8px;
+}
+.phase-pointer-line { height: 2px; flex: 1; background: var(--border); border-radius: 1px; }
+.phase-pointer-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--surface);
+  box-shadow: 0 0 0 2px var(--accent);
+  flex-shrink: 0;
+}
+
+/* Calendar mini */
+.calendar-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+.cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.cal-nav { display: flex; gap: 4px; }
+.cal-nav button { width: 32px; height: 32px; border-radius: var(--radius-sm); background: var(--bg-2); color: var(--fg-2); font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+.cal-nav button:hover { background: var(--border); color: var(--fg); }
+.cal-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 500; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.cal-dow { text-align: center; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--fg-3); padding: 6px 0 10px; }
+.cal-day {
+  aspect-ratio: 1;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.875rem; font-weight: 400; color: var(--fg-2);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+}
+.cal-day:hover { background: var(--bg-2); color: var(--fg); }
+.cal-day.today { background: var(--accent); color: white; font-weight: 600; }
+.cal-day.period { background: var(--rose-bg); color: var(--rose); font-weight: 500; border: 1px solid var(--rose-soft); }
+.cal-day.predicted { background: var(--lav-bg); color: var(--lavender); border: 1px dashed var(--lavender); }
+.cal-day.other-month { color: var(--fg-3); opacity: 0.4; cursor: default; }
+.cal-day.has-log::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; border-radius: 50%; background: var(--sage); }
+.cal-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.cal-legend-item { display: flex; align-items: center; gap: 7px; font-size: 0.8125rem; color: var(--fg-3); }
+.cal-legend-swatch { width: 14px; height: 14px; border-radius: 3px; }
+
+/* Daily check-in card */
+.checkin-card {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--lavender) 100%);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  color: white;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.checkin-card:hover { transform: translateY(-2px); }
+.checkin-card h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 500; margin-bottom: 6px; }
+.checkin-card p { font-size: 0.9375rem; opacity: 0.85; margin-bottom: 20px; }
+.btn-checkin { background: white; color: var(--accent); font-size: 0.875rem; font-weight: 600; padding: 10px 20px; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 7px; }
+
+/* ============================================================ DAILY CHECK-IN PANEL */
+.checkin-wrap { max-width: 640px; }
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.mood-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  padding: 14px 10px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer; transition: all 0.18s;
+  font-size: 0.8125rem; color: var(--fg-2); font-weight: 500;
+}
+.mood-btn:hover { border-color: var(--accent); background: var(--accent-bg); }
+.mood-btn.selected { border-color: var(--accent); background: var(--accent-bg); color: var(--accent); }
+.mood-btn .emoji { font-size: 1.5rem; }
+.symptom-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.symptom-tag {
+  padding: 7px 14px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 100px;
+  font-size: 0.8375rem; color: var(--fg-2); font-weight: 500;
+  cursor: pointer; transition: all 0.15s;
+}
+.symptom-tag:hover { border-color: var(--rose); background: var(--rose-bg); }
+.symptom-tag.selected { border-color: var(--rose); background: var(--rose-bg); color: var(--rose); }
+.energy-scale {
+  display: flex; gap: 8px; align-items: center;
+}
+.energy-btn {
+  flex: 1; height: 44px; display: flex; align-items: center; justify-content: center;
+  background: var(--bg-2); border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem; font-weight: 500; color: var(--fg-2);
+  cursor: pointer; transition: all 0.15s;
+}
+.energy-btn:hover, .energy-btn.selected { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+.flow-row { display: flex; gap: 10px; }
+.flow-btn {
+  flex: 1; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 6px;
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); font-size: 0.8375rem; font-weight: 500; color: var(--fg-2);
+  cursor: pointer; transition: all 0.15s;
+}
+.flow-btn:hover, .flow-btn.selected { background: var(--rose-bg); border-color: var(--rose); color: var(--rose); }
+.section-h { font-family: var(--font-display); font-size: 1.1rem; font-weight: 500; color: var(--fg); margin-bottom: 12px; }
+
+/* ============================================================ EDUCATION */
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.edu-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.edu-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.edu-card-icon {
+  width: 44px; height: 44px; border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+}
+.edu-card h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 500; color: var(--fg); }
+.edu-card p { font-size: 0.875rem; color: var(--fg-2); line-height: 1.55; }
+.edu-tag { display: inline-block; font-size: 0.75rem; font-weight: 500; padding: 3px 10px; border-radius: 100px; background: var(--bg-2); color: var(--fg-3); border: 1px solid var(--border); }
+
+/* Phase education detail */
+.phase-edu {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 36px;
+  margin-bottom: 24px;
+}
+.phase-tabs { display: flex; gap: 4px; background: var(--bg-2); border-radius: var(--radius); padding: 4px; margin-bottom: 28px; overflow-x: auto; }
+.phase-tab {
+  flex: 1; min-width: max-content; padding: 9px 16px; border-radius: var(--radius-sm);
+  font-size: 0.875rem; font-weight: 500; color: var(--fg-2); cursor: pointer; transition: all 0.18s;
+  white-space: nowrap; text-align: center;
+}
+.phase-tab.active { background: var(--surface); color: var(--fg); box-shadow: var(--shadow-sm); }
+.phase-edu-content { display: none; }
+.phase-edu-content.active { display: block; }
+.phase-edu-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.phase-edu-icon { width: 56px; height: 56px; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; font-size: 1.75rem; }
+.phase-edu-header h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; color: var(--fg); }
+.phase-edu-header p { font-size: 0.875rem; color: var(--fg-3); margin-top: 2px; }
+.hormone-bars { margin: 20px 0; }
+.hormone-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.hormone-name { width: 110px; font-size: 0.8125rem; color: var(--fg-2); font-weight: 500; flex-shrink: 0; }
+.hormone-bar { flex: 1; height: 10px; background: var(--border); border-radius: 5px; overflow: hidden; }
+.hormone-fill { height: 100%; border-radius: 5px; }
+.hormone-level { width: 36px; text-align: right; font-size: 0.8125rem; color: var(--fg-3); font-weight: 500; }
+.info-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.info-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.9375rem; color: var(--fg-2); line-height: 1.55; }
+.info-list li::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--phase-color, var(--accent)); flex-shrink: 0; margin-top: 7px; }
+
+/* Partner guide */
+.partner-guide-wrap { max-width: 760px; }
+.guide-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  margin-bottom: 20px;
+}
+.guide-card h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 500; color: var(--fg); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+.guide-card h3 span { font-size: 1.5rem; }
+.guide-tips { display: flex; flex-direction: column; gap: 10px; }
+.guide-tip { display: flex; gap: 10px; font-size: 0.9375rem; color: var(--fg-2); line-height: 1.55; }
+.guide-tip-do { color: var(--sage); }
+.guide-tip-do::before { content: '✓'; font-weight: 700; }
+.guide-tip-dont { color: var(--rose); }
+.guide-tip-dont::before { content: '✕'; font-weight: 700; }
+
+/* Insights */
+.insight-cards { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
+.insight-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.insight-icon { width: 40px; height: 40px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.1rem; }
+.insight-text h4 { font-family: var(--font-display); font-size: 1.0625rem; font-weight: 500; color: var(--fg); margin-bottom: 4px; }
+.insight-text p { font-size: 0.875rem; color: var(--fg-2); line-height: 1.55; }
+.insight-disclaimer { font-size: 0.8rem; color: var(--fg-3); background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; margin-top: 20px; display: flex; gap: 8px; align-items: flex-start; }
+
+/* Self-care */
+.selfcare-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.selfcare-tab-btn {
+  padding: 8px 16px; border-radius: 100px;
+  border: 1.5px solid var(--border); background: var(--surface);
+  font-size: 0.875rem; font-weight: 500; color: var(--fg-2);
+  cursor: pointer; transition: all 0.15s;
+}
+.selfcare-tab-btn.active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+.selfcare-content { display: none; }
+.selfcare-content.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.care-tip {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 20px;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.care-tip-icon { font-size: 1.3rem; flex-shrink: 0; }
+.care-tip-text { font-size: 0.875rem; color: var(--fg-2); line-height: 1.55; }
+.care-tip-text strong { display: block; color: var(--fg); font-weight: 500; margin-bottom: 3px; font-family: var(--font-display); font-size: 1rem; }
+
+/* Alert badge */
+.alert-badge { background: var(--rose-bg); border: 1px solid var(--rose-soft); border-radius: var(--radius-lg); padding: 20px 22px; margin-bottom: 20px; display: flex; gap: 14px; align-items: flex-start; }
+.alert-icon { font-size: 1.3rem; flex-shrink: 0; }
+.alert-text h4 { font-weight: 600; color: var(--rose); font-size: 0.9375rem; margin-bottom: 4px; }
+.alert-text p { font-size: 0.875rem; color: var(--fg-2); line-height: 1.55; }
+
+/* Responsive sidebar toggle */
+.sidebar-toggle {
+  display: none;
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  left: max(16px, env(safe-area-inset-left, 0px));
+  z-index: 200;
+  width: 40px; height: 40px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  align-items: center; justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+@media (max-width: 900px) { .sidebar-toggle { display: flex; } }
+
+/* Sidebar overlay */
+.sidebar-overlay {
+  display: none;
+  position: fixed; inset: 0; background: rgba(0,0,0,0.3);
+  z-index: 49; backdrop-filter: blur(2px);
+}
+.sidebar-overlay.show { display: block; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+  left: 50%; transform: translateX(-50%);
+  background: var(--fg); color: var(--bg);
+  padding: 12px 20px; border-radius: var(--radius);
+  font-size: 0.875rem; font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  z-index: 1000;
+  opacity: 0; transition: opacity 0.25s;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; }
+
+/* Scroll top padding for content inside app */
+.app-main { padding-top: 32px; }
+
+/* Footer */
+.site-footer {
+  background: var(--bg-2);
+  border-top: 1px solid var(--border);
+  padding: 48px max(24px, env(safe-area-inset-left, 0px)) max(32px, env(safe-area-inset-bottom, 0px));
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+}
+@media (max-width: 768px) { .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; } }
+@media (max-width: 480px) { .footer-inner { grid-template-columns: 1fr; gap: 24px; } }
+.footer-brand h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 500; margin-bottom: 10px; }
+.footer-brand p { font-size: 0.875rem; color: var(--fg-3); line-height: 1.6; max-width: 280px; }
+.footer-col h4 { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-3); margin-bottom: 14px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.footer-col ul li a { font-size: 0.875rem; color: var(--fg-2); transition: color 0.15s; }
+.footer-col ul li a:hover { color: var(--fg); cursor: pointer; }
+.footer-bottom { max-width: 1200px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.footer-bottom p { font-size: 0.8125rem; color: var(--fg-3); }
+.footer-disclaimer { font-size: 0.8rem; color: var(--fg-3); max-width: 600px; line-height: 1.5; }
+
+/* ============================================================ MEDICAL DISCLAIMER */
+.disclaimer-banner {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  font-size: 0.8125rem;
+  color: var(--fg-3);
+  display: flex; gap: 10px; align-items: flex-start;
+  margin-bottom: 24px;
+}
+.disclaimer-banner svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: 1px; }
+
+/* Sub-nav for education */
+.subnav { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 2px; margin-bottom: 28px; }
+.subnav-btn { padding: 7px 16px; border-radius: 100px; font-size: 0.875rem; font-weight: 500; color: var(--fg-2); cursor: pointer; white-space: nowrap; transition: all 0.15s; border: 1.5px solid transparent; }
+.subnav-btn:hover { color: var(--fg); background: var(--bg-2); }
+.subnav-btn.active { background: var(--accent-bg); color: var(--accent); border-color: var(--plum-soft); }
+
+/* AI Guide chat */
+.ai-guide-wrap { max-width: 680px; }
+.chat-history { display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl); min-height: 240px; max-height: 400px; overflow-y: auto; }
+.chat-msg { display: flex; gap: 10px; align-items: flex-start; }
+.chat-msg.user { flex-direction: row-reverse; }
+.chat-avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.875rem; font-weight: 600; flex-shrink: 0; }
+.chat-avatar.ai { background: var(--accent); color: white; }
+.chat-avatar.user { background: var(--bg-3); color: var(--fg-2); }
+.chat-bubble { max-width: 80%; padding: 12px 16px; border-radius: var(--radius); font-size: 0.9375rem; line-height: 1.6; }
+.chat-bubble.ai { background: var(--bg-2); color: var(--fg); border-bottom-left-radius: 4px; }
+.chat-bubble.user { background: var(--accent); color: white; border-bottom-right-radius: 4px; }
+.chat-input-row { display: flex; gap: 8px; }
+.chat-input {
+  flex: 1; padding: 12px 16px;
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  font-size: 0.9375rem; color: var(--fg); font-family: var(--font-body); outline: none;
+  transition: border-color 0.2s;
+}
+.chat-input:focus { border-color: var(--accent); }
+.chat-send { width: 46px; height: 46px; border-radius: var(--radius); background: var(--accent); color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: opacity 0.15s; }
+.chat-send:hover { opacity: 0.85; }
+.ai-disclaimer { font-size: 0.8125rem; color: var(--fg-3); background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; margin-top: 12px; display: flex; gap: 8px; align-items: flex-start; }
+.suggested-qs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.suggested-q { padding: 7px 13px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 100px; font-size: 0.8125rem; font-weight: 500; color: var(--fg-2); cursor: pointer; transition: all 0.15s; }
+.suggested-q:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-bg); }
+
+/* Log period CTA */
+.log-period-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 20px;
+  background: var(--rose-bg); border: 1.5px solid var(--rose-soft);
+  border-radius: var(--radius); color: var(--rose); font-weight: 500;
+  cursor: pointer; transition: all 0.15s;
+}
+.log-period-btn:hover { background: var(--rose-soft); color: white; }
+
+/* ============================================================ PRINT REDUCTION */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+
+<!-- ============================================================ NAV bar covers dark-mode properly -->
+<style>
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .site-nav { background: rgba(26,22,18,0.92); }
+}
+:root[data-theme="dark"] .site-nav { background: rgba(26,22,18,0.92); }
+/*__JOURNEY_CSS__*/
+/*__EXTRA_CSS__*/
+</style>
+
+<a id="top"></a>
+<!-- ========== SITE NAV ========== -->
+<nav class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#" onclick="goLanding(); return false;">
+      <span class="nav-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+      </span>
+      CycleWise
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#top" onclick="goLanding(); return false;">Home</a></li>
+      <li><a href="#how-it-works" onclick="goLanding('how-it-works'); return false;">How it works</a></li>
+      <li><a href="#partner-landing" onclick="goLanding('partner-landing'); return false;">For Partners</a></li>
+      <li><a href="#privacy-landing" onclick="goLanding('privacy-landing'); return false;">Privacy</a></li>
+    </ul>
+    <div class="nav-cta">
+      <button class="btn btn-ghost" onclick="showView('login')">Log in</button>
+      <button class="btn btn-primary" onclick="showView('signup')">Get started</button>
+    </div>
+    <button class="nav-mobile-menu" id="mobileMenuBtn" aria-label="Menu" onclick="toggleMobileMenu()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+<div id="mobileMenu" hidden style="position:fixed;top:60px;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--border);z-index:99;padding:16px max(16px,env(safe-area-inset-left,0px))">
+  <div style="display:flex;flex-direction:column;gap:4px">
+    <a style="padding:12px 16px;color:var(--fg-2);font-size:.9375rem;font-weight:500;border-radius:var(--radius-sm);display:block" href="#top" onclick="goLanding();return false;">Home</a>
+    <a style="padding:12px 16px;color:var(--fg-2);font-size:.9375rem;font-weight:500;border-radius:var(--radius-sm);display:block" href="#how-it-works" onclick="goLanding('how-it-works');return false;">How it works</a>
+    <a style="padding:12px 16px;color:var(--fg-2);font-size:.9375rem;font-weight:500;border-radius:var(--radius-sm);display:block" href="#" onclick="openApp();return false;">My Cycle</a>
+    <a style="padding:12px 16px;color:var(--fg-2);font-size:.9375rem;font-weight:500;border-radius:var(--radius-sm);display:block" href="#partner-landing" onclick="goLanding('partner-landing');return false;">For Partners</a>
+    <a style="padding:12px 16px;color:var(--fg-2);font-size:.9375rem;font-weight:500;border-radius:var(--radius-sm);display:block" href="#privacy-landing" onclick="goLanding('privacy-landing');return false;">Privacy</a>
+    <div style="border-top:1px solid var(--border);margin-top:8px;padding-top:8px;display:flex;flex-direction:column;gap:8px">
+      <button class="btn btn-outline btn-full" onclick="showView('login');toggleMobileMenu()">Log in</button>
+      <button class="btn btn-primary btn-full" onclick="showView('signup');toggleMobileMenu()">Get started free</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== VIEW: LANDING ========================================== -->
+<div class="view active" id="view-landing">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-orb hero-orb-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow-dot"></span>
+        Your cycle, understood
+      </div>
+      <h1>Know your body.<br><em>Trust your cycle.</em></h1>
+      <p class="hero-sub">A thoughtful platform for cycle tracking, menstrual health education, and genuine self-understanding — built for everyone who menstruates.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" onclick="showView('signup')">Start tracking for free</button>
+        <button class="btn btn-outline btn-lg" onclick="openGuest()">Explore the app</button>
+      </div>
+      <div class="hero-trust">
+        <span class="hero-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Private by design
+        </span>
+        <span class="hero-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          No data selling
+        </span>
+        <span class="hero-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Medically responsible
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHASE OVERVIEW -->
+  <section class="cycle-preview-section" id="how-it-works">
+    <div class="container gutter">
+      <div style="text-align:center;max-width:560px;margin:0 auto 48px">
+        <div class="section-label">The cycle explained</div>
+        <h2 class="section-title">Four phases, one body — understood.</h2>
+        <p class="section-sub">Your menstrual cycle is more than a period. CycleWise helps you understand what's happening at every stage, without oversimplifying or overpromising.</p>
+      </div>
+      <div class="phases-grid" id="landingPhases">
+        <div class="phase-card" style="--phase-color:var(--rose);--phase-bg:var(--rose-bg)" onclick="selectPhaseCard(this)">
+          <div class="phase-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="var(--rose)" opacity=".8"><circle cx="12" cy="12" r="10"/></svg></div>
+          <div class="phase-day">Days 1–5 (varies)</div>
+          <div class="phase-name">Menstrual</div>
+          <p class="phase-desc">The cycle begins. The uterine lining sheds, estrogen and progesterone are low. Some people experience cramps, fatigue, or changes in mood — others feel very little.</p>
+        </div>
+        <div class="phase-card" style="--phase-color:var(--terra);--phase-bg:var(--terra-bg)" onclick="selectPhaseCard(this)">
+          <div class="phase-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--terra)" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+          <div class="phase-day">Days 1–13 (overlaps)</div>
+          <div class="phase-name">Follicular</div>
+          <p class="phase-desc">Begins day one and continues after bleeding ends. FSH stimulates follicle development, estrogen rises, and the uterine lining rebuilds. Many people notice a gradual shift in energy.</p>
+        </div>
+        <div class="phase-card" style="--phase-color:var(--sage);--phase-bg:var(--sage-bg)" onclick="selectPhaseCard(this)">
+          <div class="phase-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
+          <div class="phase-day">Around days 13–15 (varies widely)</div>
+          <div class="phase-name">Ovulation</div>
+          <p class="phase-desc">An LH surge triggers egg release. Timing differs between individuals and cycles. CycleWise never claims to confirm ovulation from calendar data alone.</p>
+        </div>
+        <div class="phase-card" style="--phase-color:var(--lavender);--phase-bg:var(--lav-bg)" onclick="selectPhaseCard(this)">
+          <div class="phase-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--lavender)" stroke-width="2"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></div>
+          <div class="phase-day">After ovulation until next period</div>
+          <div class="phase-name">Luteal</div>
+          <p class="phase-desc">Progesterone rises as the corpus luteum forms. If pregnancy doesn't occur, hormone levels fall and the next period begins. Some people experience PMS symptoms during this phase.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section">
+    <div class="container gutter">
+      <div style="max-width:520px">
+        <div class="section-label">What CycleWise offers</div>
+        <h2 class="section-title">More than a calendar. A genuine companion.</h2>
+        <p class="section-sub">Every feature is built with your privacy, your individuality, and your wellbeing in mind.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <h3>Honest predictions</h3>
+          <p>Period predictions based on your own history — not a fixed 28-day assumption. Always labeled as estimates, with confidence shown clearly.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h3>Daily check-ins</h3>
+          <p>Log moods, symptoms, energy and flow in under a minute. No pressure, no required fields — only what helps you understand your patterns.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <h3>Hormone education</h3>
+          <p>Learn what estrogen, progesterone, FSH and LH actually do — without oversimplification or anxiety-inducing language.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>Personal insights</h3>
+          <p>Spot your own patterns across cycles. Insights only come from your logged data — never fabricated or assumed from general population patterns.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Partner education</h3>
+          <p>A dedicated, respectful education space for partners who want to understand and support — without accessing your private data.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Private by design</h3>
+          <p>Your reproductive health data stays yours. No advertising, no data selling, no sharing without your explicit consent. Full data export and deletion always available.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNER SECTION -->
+  <section class="partner-section" id="partner-landing">
+    <div class="container gutter">
+      <div class="partner-inner">
+        <div>
+          <div class="section-label">For partners & supporters</div>
+          <h2 class="section-title">Understand without assumptions.</h2>
+          <p class="section-sub" style="margin-bottom:28px">CycleWise includes a dedicated education space for partners who want to understand menstruation — based on respect, not stereotypes.</p>
+          <button class="btn btn-primary" onclick="openGuest('partner')">Explore partner guide</button>
+        </div>
+        <div class="partner-visual">
+          <div style="font-size:0.8125rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--fg-3);margin-bottom:14px">Quick support guide</div>
+          <div class="partner-tips">
+            <div class="partner-tip">
+              <div class="partner-tip-icon" style="background:var(--sage-bg)">💬</div>
+              <div class="partner-tip-text"><strong>Ask, don't assume</strong>"Would you like some space, or would company help?" goes much further than guessing.</div>
+            </div>
+            <div class="partner-tip">
+              <div class="partner-tip-icon" style="background:var(--rose-bg)">🌡️</div>
+              <div class="partner-tip-text"><strong>Take pain seriously</strong>Severe cramps aren't just "part of it." Encourage medical attention when pain is disruptive.</div>
+            </div>
+            <div class="partner-tip">
+              <div class="partner-tip-icon" style="background:var(--lav-bg)">🧠</div>
+              <div class="partner-tip-text"><strong>Feelings are real</strong>Don't attribute every emotion to hormones. Listen first, then ask how to help.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY SECTION -->
+  <section class="privacy-section" id="privacy-landing">
+    <div class="container gutter">
+      <div style="max-width:560px">
+        <div class="section-label">Privacy</div>
+        <h2 class="section-title">Your body, your data.</h2>
+        <p class="section-sub">Health information is personal. CycleWise is built so that you stay in control of yours.</p>
+      </div>
+      <div class="priv-grid">
+        <div class="priv-card"><h3>Only you can see it</h3><p>What you log is stored in your account and protected so that only you can read it.</p></div>
+        <div class="priv-card"><h3>Never sold</h3><p>Your data isn’t sold, and CycleWise doesn’t use advertising trackers.</p></div>
+        <div class="priv-card"><h3>Sharing is opt-in</h3><p>Partner sharing is off by default and needs your explicit consent.</p></div>
+        <div class="priv-card"><h3>Export or delete anytime</h3><p>Download everything you’ve logged, or permanently delete your account, from Settings.</p></div>
+      </div>
+      <button class="btn btn-outline" type="button" onclick="openInfo('privacy')">Read the privacy summary</button>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container gutter">
+      <div class="cta-box">
+        <h2>Your cycle is your own.<br>Start understanding it.</h2>
+        <p>Free to use. Private by default. No tracking of your health data for advertising.</p>
+        <button class="btn btn-white btn-lg" onclick="showView('signup')">Create your account</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h3>CycleWise</h3>
+        <p>A thoughtful platform for menstrual health education, cycle tracking, and genuine body literacy. Built with care, privacy, and science at its core.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a onclick="openApp()">My Cycle</a></li>
+          <li><a onclick="openGuest('calendar')">Calendar</a></li>
+          <li><a onclick="openGuest('education')">Education</a></li>
+          <li><a onclick="openGuest('partner')">Partner guide</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <ul>
+          <li><a onclick="openGuest('education')">Cycle phases</a></li>
+          <li><a onclick="openGuest('education')">Hormones</a></li>
+          <li><a onclick="openGuest('education')">PMS &amp; PMDD</a></li>
+          <li><a onclick="openGuest('education')">When to see a doctor</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a onclick="openInfo('about')">About</a></li>
+          <li><a onclick="openInfo('privacy')">Privacy policy</a></li>
+          <li><a onclick="openInfo('security')">Security</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom gutter">
+      <p>© 2026 CycleWise. All rights reserved.</p>
+      <p class="footer-disclaimer">CycleWise provides general health information and tracking tools. It is not a medical device and does not diagnose, treat, or provide medical advice. Always consult a qualified healthcare professional for medical concerns.</p>
+    </div>
+  </footer>
+</div><!-- /view-landing -->
+
+<!-- ========================================== VIEW: SIGNUP ========================================== -->
+<div class="view" id="view-signup">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg></div>
+        <h1>CycleWise</h1>
+        <p>Create your private account</p>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="su-name">Display name</label>
+        <input class="form-input" id="su-name" type="text" placeholder="How should we address you?" autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="su-email">Email address</label>
+        <input class="form-input" id="su-email" type="email" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="su-pass">Password</label>
+        <input class="form-input" id="su-pass" type="password" placeholder="At least 8 characters" autocomplete="new-password">
+        <div class="form-hint">Your data is encrypted. We never see your password.</div>
+      </div>
+      <div class="auth-msg err" id="su-err" hidden role="alert"></div>
+      <button class="btn btn-primary btn-lg btn-full" id="su-btn" type="button" onclick="handleSignup()">Create account</button>
+      <button class="sample-link" type="button" onclick="startSampleMode()">Explore with sample data first</button>
+      <div class="backend-note" hidden>Preview mode: the online database can’t be reached from here, so your account will live only in this browser.</div>
+      <div class="privacy-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Your health data is private. We never sell or share it.
+      </div>
+      <div class="auth-divider"><hr><span>or</span><hr></div>
+      <div class="auth-switch">Already have an account? <a onclick="showView('login')">Log in</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== VIEW: LOGIN ========================================== -->
+<div class="view" id="view-login">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg></div>
+        <h1>CycleWise</h1>
+        <p>Welcome back</p>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="li-email">Email address</label>
+        <input class="form-input" id="li-email" type="email" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="li-pass">Password</label>
+        <input class="form-input" id="li-pass" type="password" placeholder="Your password" autocomplete="current-password">
+      </div>
+      <div class="auth-msg err" id="li-err" hidden role="alert"></div>
+      <button class="btn btn-primary btn-lg btn-full" id="li-btn" type="button" onclick="handleLogin()">Log in</button>
+      <div class="auth-switch" style="margin-top:16px"><a style="color:var(--fg-3)" onclick="handleForgot()">Forgot password?</a></div>
+      <button class="sample-link" type="button" onclick="startSampleMode()">Explore with sample data</button>
+      <div class="backend-note" hidden>Preview mode: the online database can’t be reached from here, so only an account created in this browser can log in.</div>
+      <div class="auth-divider"><hr><span>or</span><hr></div>
+      <div class="auth-switch">New to CycleWise? <a onclick="showView('signup')">Create account</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW: RESET PASSWORD -->
+<div class="view" id="view-reset">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo"><h1>CycleWise</h1><p>Choose a new password</p></div>
+      <div class="auth-msg err" id="rs-err" hidden role="alert"></div>
+      <div class="form-group"><label class="form-label" for="rs-pass">New password</label><input class="form-input" id="rs-pass" type="password" placeholder="At least 8 characters" autocomplete="new-password"></div>
+      <div class="form-group"><label class="form-label" for="rs-pass2">Confirm new password</label><input class="form-input" id="rs-pass2" type="password" autocomplete="new-password"></div>
+      <button class="btn btn-primary btn-lg btn-full" type="button" onclick="handleReset()">Update password</button>
+      <div class="auth-switch" style="margin-top:16px"><a onclick="showView('login')">Back to log in</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== VIEW: ONBOARDING ========================================== -->
+<div class="view" id="view-onboarding">
+  <div class="onboard-wrap">
+    <div class="onboard-card">
+      <!-- Step 1 -->
+      <div class="onboard-step active" id="ob-step-1">
+        <div class="onboard-progress">
+          <div class="progress-dot current" id="dot-1"></div>
+          <div class="progress-dot" id="dot-2"></div>
+          <div class="progress-dot" id="dot-3"></div>
+          <div class="progress-dot" id="dot-4"></div>
+          <div class="progress-dot" id="dot-5"></div>
+        </div>
+        <div class="onboard-eyebrow">Step 1 of 5</div>
+        <h2 class="onboard-title">When did your last period start?</h2>
+        <p class="onboard-sub">We'll use this as the starting point for your cycle. You can always update it.</p>
+        <div class="onboard-why">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Why we ask: The first day of bleeding is cycle day 1. This anchors all predictions to your actual cycle, not an assumed one.
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ob-start">First day of your most recent period</label>
+          <input class="form-input" id="ob-start" type="date">
+        </div>
+        <div class="onboard-actions">
+          <span class="onboard-skip" onclick="nextOBStep(1)">Skip for now</span>
+          <button class="btn btn-primary" onclick="nextOBStep(1)">Continue →</button>
+        </div>
+      </div>
+      <!-- Step 2 -->
+      <div class="onboard-step" id="ob-step-2">
+        <div class="onboard-progress">
+          <div class="progress-dot done"></div>
+          <div class="progress-dot current"></div>
+          <div class="progress-dot"></div>
+          <div class="progress-dot"></div>
+          <div class="progress-dot"></div>
+        </div>
+        <div class="onboard-eyebrow">Step 2 of 5</div>
+        <h2 class="onboard-title">How long does your period usually last?</h2>
+        <p class="onboard-sub">Most periods last 2–7 days, but everyone is different. Skip if you're not sure.</p>
+        <div class="form-group">
+          <label class="form-label" for="ob-duration">Typical period duration</label>
+          <select class="form-input" id="ob-duration">
+            <option value="">Not sure</option>
+            <option>1–2 days</option>
+            <option>3–4 days</option>
+            <option selected>5–6 days</option>
+            <option>7 days</option>
+            <option>More than 7 days</option>
+          </select>
+        </div>
+        <div class="onboard-actions">
+          <span class="onboard-skip" onclick="nextOBStep(2)">Skip</span>
+          <button class="btn btn-primary" onclick="nextOBStep(2)">Continue →</button>
+        </div>
+      </div>
+      <!-- Step 3 -->
+      <div class="onboard-step" id="ob-step-3">
+        <div class="onboard-progress">
+          <div class="progress-dot done"></div>
+          <div class="progress-dot done"></div>
+          <div class="progress-dot current"></div>
+          <div class="progress-dot"></div>
+          <div class="progress-dot"></div>
+        </div>
+        <div class="onboard-eyebrow">Step 3 of 5</div>
+        <h2 class="onboard-title">How long is your cycle usually?</h2>
+        <p class="onboard-sub">Cycle length is from the first day of one period to the first day of the next. The range 21–35 days covers most cycles.</p>
+        <div class="form-group">
+          <label class="form-label" for="ob-length">Typical cycle length</label>
+          <select class="form-input" id="ob-length">
+            <option value="">Not sure</option>
+            <option>21–24 days</option>
+            <option>25–27 days</option>
+            <option selected>28–30 days</option>
+            <option>31–34 days</option>
+            <option>35+ days</option>
+          </select>
+        </div>
+        <div class="onboard-actions">
+          <span class="onboard-skip" onclick="nextOBStep(3)">Skip</span>
+          <button class="btn btn-primary" onclick="nextOBStep(3)">Continue →</button>
+        </div>
+      </div>
+      <!-- Step 4 -->
+      <div class="onboard-step" id="ob-step-4">
+        <div class="onboard-progress">
+          <div class="progress-dot done"></div>
+          <div class="progress-dot done"></div>
+          <div class="progress-dot done"></div>
+          <div class="progress-dot current"></div>
+          <div class="progress-dot"></div>
+        </div>
+        <div class="onboard-eyebrow">Step 4 of 5</div>
+        <h2 class="onboard-title">How would you describe your cycle?</h2>
+        <p class="onboard-sub">This helps CycleWise set the right prediction confidence level for you.</p>
+        <div class="radio-group">
+          <label class="radio-opt" onclick="selectRadio(this)">
+            <input type="radio" name="regularity" value="regular">
+            <span class="radio-opt-label">Regular — my period arrives around the same time each month</span>
+          </label>
+          <label class="radio-opt" onclick="selectRadio(this)">
+            <input type="radio" name="regularity" value="somewhat">
+            <span class="radio-opt-label">Somewhat regular — it varies by a week or so</span>
+          </label>
+          <label class="radio-opt" onclick="selectRadio(this)">
+            <input type="radio" name="regularity" value="irregular">
+            <span class="radio-opt-label">Irregular — it varies significantly or unpredictably</span>
+          </label>
+          <label class="radio-opt" onclick="selectRadio(this)">
+            <input type="radio" name="regularity" value="unsure">
+            <span class="radio-opt-label">I'm not sure</span>
+          </label>
+        </div>
+        <div class="onboard-actions">
+          <span class="onboard-skip" onclick="nextOBStep(4)">Skip</span>
+          <button class="btn btn-primary" onclick="nextOBStep(4)">Continue →</button>
+        </div>
+      </div>
+      <!-- Step 5 -->
+      <div class="onboard-step" id="ob-step-5">
+        <div class="onboard-progress">
+          <div class="progress-dot done"></div>
+          <div class="progress-dot done"></div>
+          <div class="progress-dot done"></div>
+          <div class="progress-dot done"></div>
+          <div class="progress-dot current"></div>
+        </div>
+        <div class="onboard-eyebrow">Step 5 of 5 — Optional</div>
+        <h2 class="onboard-title">Anything else to know?</h2>
+        <p class="onboard-sub">This optional information helps CycleWise show you relevant context. It's kept private and never shared.</p>
+        <div class="radio-group">
+          <label class="radio-opt" onclick="selectRadio(this)">
+            <input type="radio" name="context" value="none">
+            <span class="radio-opt-label">Nothing specific to mention</span>
+          </label>
+          <label class="radio-opt" onclick="selectRadio(this)">
+            <input type="radio" name="context" value="hormonal">
+            <span class="radio-opt-label">I'm using hormonal contraception or another hormonal treatment</span>
+          </label>
+          <label class="radio-opt" onclick="selectRadio(this)">
+            <input type="radio" name="context" value="irregular">
+            <span class="radio-opt-label">My cycle has become more irregular recently</span>
+          </label>
+          <label class="radio-opt" onclick="selectRadio(this)">
+            <input type="radio" name="context" value="perimenopausal">
+            <span class="radio-opt-label">I may be in perimenopause</span>
+          </label>
+        </div>
+        <label class="radio-opt" style="margin-top:14px">
+          <input type="checkbox" id="ob-remind">
+          <span class="radio-opt-label">Remind me each evening to fill in my daily check-in (you can change the time later)</span>
+        </label>
+        <div class="auth-msg err" id="ob-err" hidden role="alert" style="margin-top:14px"></div>
+        <div class="onboard-actions">
+          <span></span>
+          <button class="btn btn-primary" id="ob-finish" type="button" onclick="finishOnboarding()">Go to my dashboard →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== VIEW: APP ========================================== -->
+<div class="view" id="view-app">
+  <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" aria-label="Menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-logo" onclick="goLanding()" style="cursor:pointer" title="Back to the CycleWise home page">
+        <div class="sidebar-logo-icon"><svg viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg></div>
+        CycleWise
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">My Cycle</div>
+        <div class="sidebar-item active" onclick="showPanel('dashboard')" id="nav-dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </div>
+        <div class="sidebar-item" onclick="showPanel('calendar')" id="nav-calendar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Calendar
+        </div>
+        <div class="sidebar-item" onclick="showPanel('checkin')" id="nav-checkin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          Daily check-in
+          <span class="badge" id="checkinBadge">!</span>
+        </div>
+        <div class="sidebar-item" onclick="showPanel('insights')" id="nav-insights">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Insights
+        </div>
+        <div class="sidebar-item" onclick="showPanel('selfcare')" id="nav-selfcare">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          Self-care
+        </div>
+        <div class="sidebar-section-label">Learn</div>
+        <div class="sidebar-item" onclick="openJourney()" id="nav-journey">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5"/><line x1="12" y1="12" x2="12" y2="22"/></svg>
+          3D Cycle Journey
+        </div>
+        <div class="sidebar-item" onclick="showPanel('education')" id="nav-education">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          Education center
+        </div>
+        <div class="sidebar-item" onclick="showPanel('partner')" id="nav-partner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Partner guide
+        </div>
+        <div class="sidebar-item" onclick="showPanel('aiguide')" id="nav-aiguide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Cycle Guide AI
+        </div>
+        <div class="sidebar-section-label">Account</div>
+        <div class="sidebar-item" onclick="showPanel('settings')" id="nav-settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip" onclick="userChipClick()" style="cursor:pointer">
+          <div class="user-avatar" id="userAvatar">S</div>
+          <div class="user-info">
+            <div class="user-name" id="userName">Sara</div>
+            <div class="user-role" id="userRole">My account</div>
+          </div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="app-main">
+      <div class="mode-banner" id="modeBanner" hidden role="status"></div>
+      <div class="setup-note" id="setupNote" hidden role="alert">Your account is connected, but the database tables haven’t been created yet, so changes aren’t being saved. The site owner needs to run <code>supabase/schema.sql</code> in the Supabase SQL editor.</div>
+      <div class="rem-banner" id="remBanner" hidden role="status">
+        <div class="rem-ic" aria-hidden="true">🔔</div>
+        <div class="rem-txt"><strong>Daily check-in reminder</strong><span id="remBody">Your daily check-in is ready.</span></div>
+        <div class="rem-actions">
+          <button class="btn btn-primary" type="button" onclick="remGo()">Check in now</button>
+          <button class="btn btn-ghost" type="button" onclick="remSnooze()">Remind me later</button>
+        </div>
+      </div>
+
+/*__DASH_PANEL__*/
+
+      <!-- PANEL: CALENDAR -->
+      <div class="page-panel" id="panel-calendar">
+        <div class="dash-header">
+          <h1>Cycle calendar</h1>
+          <p>Your period history, predictions, and daily logs — all in one view.</p>
+        </div>
+        <div class="disclaimer-banner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Predicted dates are estimates based on your logged history and may not match your actual cycle. This is not contraceptive or fertility advice.
+        </div>
+        <div class="calendar-section">
+          <div class="cal-header">
+            <div class="cal-title" id="calMonthTitle">November 2026</div>
+            <div class="cal-nav">
+              <button onclick="changeCalMonth(-1)" aria-label="Previous month">‹</button>
+              <button onclick="changeCalMonth(1)" aria-label="Next month">›</button>
+            </div>
+          </div>
+          <div class="cal-grid" id="calGrid"><!-- filled by JS --></div>
+          <div class="cal-legend">
+            <div class="cal-legend-item"><div class="cal-legend-swatch" style="background:var(--rose-bg);border:1px solid var(--rose-soft)"></div>Period logged</div>
+            <div class="cal-legend-item"><div class="cal-legend-swatch" style="background:var(--lav-bg);border:1px dashed var(--lavender)"></div>Predicted</div>
+            <div class="cal-legend-item"><div class="cal-legend-swatch" style="background:var(--accent);border-radius:50%;width:14px;height:14px"></div>Today</div>
+            <div class="cal-legend-item"><div style="width:14px;height:14px;border-radius:3px;background:var(--bg-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center"><span style="width:5px;height:5px;background:var(--sage);border-radius:50%;display:block"></span></div>Log entry</div>
+          </div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:28px">
+          <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:500;margin-bottom:16px">Log today</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="log-period-btn" type="button" onclick="openPeriodDialog({date: cwFmt(cwToday())})">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Mark period started
+            </button>
+            <button class="btn btn-outline" style="font-size:.875rem" onclick="showPanel('checkin')">Log symptoms & mood</button>
+          </div>
+        </div>
+      </div><!-- /panel-calendar -->
+
+      <!-- PANEL: DAILY CHECK-IN -->
+      <div class="page-panel" id="panel-checkin">
+        <div class="dash-header">
+          <h1>Today's check-in</h1>
+          <p>Log what you're experiencing. Everything is optional.</p>
+        </div>
+        <div class="checkin-wrap">
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:32px;margin-bottom:20px">
+            <h3 class="section-h">How are you feeling today?</h3>
+            <div class="mood-grid" id="moodGrid">
+              <button class="mood-btn" onclick="toggleMood(this)"><span class="emoji">😊</span>Happy</button>
+              <button class="mood-btn" onclick="toggleMood(this)"><span class="emoji">😌</span>Calm</button>
+              <button class="mood-btn" onclick="toggleMood(this)"><span class="emoji">💪</span>Motivated</button>
+              <button class="mood-btn" onclick="toggleMood(this)"><span class="emoji">😰</span>Anxious</button>
+              <button class="mood-btn" onclick="toggleMood(this)"><span class="emoji">😤</span>Irritable</button>
+              <button class="mood-btn" onclick="toggleMood(this)"><span class="emoji">😢</span>Sad</button>
+              <button class="mood-btn" onclick="toggleMood(this)"><span class="emoji">🥺</span>Sensitive</button>
+              <button class="mood-btn" onclick="toggleMood(this)"><span class="emoji">😓</span>Stressed</button>
+              <button class="mood-btn" onclick="toggleMood(this)"><span class="emoji">😶</span>Neutral</button>
+            </div>
+          </div>
+
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:32px;margin-bottom:20px">
+            <h3 class="section-h">Any physical symptoms?</h3>
+            <div class="symptom-tags" id="symptomTags">
+              <button class="symptom-tag" onclick="toggleSymptom(this)">Cramps</button>
+              <button class="symptom-tag" onclick="toggleSymptom(this)">Headache</button>
+              <button class="symptom-tag" onclick="toggleSymptom(this)">Back pain</button>
+              <button class="symptom-tag" onclick="toggleSymptom(this)">Bloating</button>
+              <button class="symptom-tag" onclick="toggleSymptom(this)">Breast tenderness</button>
+              <button class="symptom-tag" onclick="toggleSymptom(this)">Fatigue</button>
+              <button class="symptom-tag" onclick="toggleSymptom(this)">Acne</button>
+              <button class="symptom-tag" onclick="toggleSymptom(this)">Nausea</button>
+              <button class="symptom-tag" onclick="toggleSymptom(this)">Appetite changes</button>
+              <button class="symptom-tag" onclick="toggleSymptom(this)">Food cravings</button>
+              <button class="symptom-tag" onclick="toggleSymptom(this)">Sleep problems</button>
+              <button class="symptom-tag" onclick="toggleSymptom(this)">None today</button>
+            </div>
+          </div>
+
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:32px;margin-bottom:20px">
+            <h3 class="section-h">Energy level</h3>
+            <div class="energy-scale" id="energyScale">
+              <button class="energy-btn" onclick="selectEnergy(this, 1)">1<br><span style="font-size:.75rem;opacity:.7">Very low</span></button>
+              <button class="energy-btn" onclick="selectEnergy(this, 2)">2<br><span style="font-size:.75rem;opacity:.7">Low</span></button>
+              <button class="energy-btn" onclick="selectEnergy(this, 3)">3<br><span style="font-size:.75rem;opacity:.7">Moderate</span></button>
+              <button class="energy-btn" onclick="selectEnergy(this, 4)">4<br><span style="font-size:.75rem;opacity:.7">High</span></button>
+              <button class="energy-btn" onclick="selectEnergy(this, 5)">5<br><span style="font-size:.75rem;opacity:.7">Very high</span></button>
+            </div>
+          </div>
+
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:32px;margin-bottom:20px">
+            <h3 class="section-h">Flow (if bleeding)</h3>
+            <div class="flow-row" id="flowRow">
+              <button class="flow-btn" onclick="selectFlow(this)">
+                <span>·</span> Spotting
+              </button>
+              <button class="flow-btn" onclick="selectFlow(this)">
+                <span>◦◦</span> Light
+              </button>
+              <button class="flow-btn" onclick="selectFlow(this)">
+                <span>●●</span> Medium
+              </button>
+              <button class="flow-btn" onclick="selectFlow(this)">
+                <span>●●●</span> Heavy
+              </button>
+            </div>
+            <p style="font-size:.8125rem;color:var(--fg-3);margin-top:10px">Spotting is logged separately and is not automatically counted as a period start.</p>
+          </div>
+
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:32px;margin-bottom:20px">
+            <h3 class="section-h">Notes (optional)</h3>
+            <textarea class="form-input" id="ci-notes" maxlength="2000" rows="3" placeholder="Anything else to note today…" style="resize:vertical"></textarea>
+          </div>
+
+          <button class="btn btn-primary btn-lg" id="ci-save" type="button" onclick="saveCheckin()">Save today's log</button>
+        </div>
+      </div><!-- /panel-checkin -->
+
+      <!-- PANEL: INSIGHTS -->
+      <div class="page-panel" id="panel-insights">
+        <div class="dash-header">
+          <h1>Your insights</h1>
+          <p>Patterns from your own logged data — not assumptions.</p>
+        </div>
+        <div class="insight-disclaimer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Insights are based only on what you've logged. They show patterns, not diagnoses. CycleWise never diagnoses PMS, PMDD, PCOS, endometriosis, or any other condition.
+        </div>
+        <div class="insight-cards" id="insightCards"></div>
+      </div><!-- /panel-insights -->
+
+      <!-- PANEL: SELF-CARE -->
+      <div class="page-panel" id="panel-selfcare">
+        <div class="dash-header">
+          <h1>Take care of yourself</h1>
+          <p>Practical self-care ideas — not prescriptions or rigid routines.</p>
+        </div>
+        <div class="selfcare-tabs" id="selfcareTabs">
+          <button class="selfcare-tab-btn active" onclick="selectSelfcareTab('menstrual', this)">During period</button>
+          <button class="selfcare-tab-btn" onclick="selectSelfcareTab('follicular', this)">Follicular</button>
+          <button class="selfcare-tab-btn" onclick="selectSelfcareTab('ovulation', this)">Around ovulation</button>
+          <button class="selfcare-tab-btn" onclick="selectSelfcareTab('luteal', this)">Luteal</button>
+        </div>
+        <div class="selfcare-content active" id="sc-menstrual">
+          <div class="care-tip"><div class="care-tip-icon">🌡️</div><div class="care-tip-text"><strong>Warmth for cramps</strong>A heating pad or warm water bottle on the lower abdomen may help with cramp discomfort. Use at a comfortable temperature.</div></div>
+          <div class="care-tip"><div class="care-tip-icon">💧</div><div class="care-tip-text"><strong>Stay hydrated</strong>Drinking enough water is helpful throughout your cycle. Listen to your body's signals.</div></div>
+          <div class="care-tip"><div class="care-tip-icon">🛌</div><div class="care-tip-text"><strong>Rest when needed</strong>If you feel tired, rest. You don't need to push through fatigue. Some people feel completely fine during their period — both are normal.</div></div>
+          <div class="care-tip"><div class="care-tip-icon">🥗</div><div class="care-tip-text"><strong>Nourishing meals</strong>Eating regular, balanced meals can help maintain energy. Iron-rich foods like leafy greens, beans, or lean meat may be worth including if you have heavy flow.</div></div>
+          <div class="care-tip"><div class="care-tip-icon">🧘</div><div class="care-tip-text"><strong>Gentle movement</strong>Gentle stretching, walking, or yoga may feel comfortable. Listen to your body — there's no requirement to exercise during your period.</div></div>
+          <div class="care-tip"><div class="care-tip-icon">🩺</div><div class="care-tip-text"><strong>When to seek help</strong>If cramps are severe enough to disrupt daily life, or bleeding requires changing pads or tampons every 1–2 hours, please speak with a healthcare professional.</div></div>
+        </div>
+        <div class="selfcare-content" id="sc-follicular">
+          <div class="care-tip"><div class="care-tip-icon">😴</div><div class="care-tip-text"><strong>Prioritise sleep</strong>Consistent sleep supports general wellbeing. This phase often brings a gradual lift in energy for many people, though everyone is different.</div></div>
+          <div class="care-tip"><div class="care-tip-icon">🔄</div><div class="care-tip-text"><strong>Return at your own pace</strong>If you reduced activity during your period, return to your normal routine as feels comfortable. There's no need to follow a rigid schedule.</div></div>
+          <div class="care-tip"><div class="care-tip-icon">📝</div><div class="care-tip-text"><strong>Observe your own patterns</strong>Notice how your energy, mood, and focus shift — or don't. Your individual experience matters more than any generalized chart.</div></div>
+        </div>
+        <div class="selfcare-content" id="sc-ovulation">
+          <div class="care-tip"><div class="care-tip-icon">🔍</div><div class="care-tip-text"><strong>Notice your body's signals</strong>Some people observe changes in cervical mucus around ovulation. This is general body awareness, not a pregnancy-prevention method.</div></div>
+          <div class="care-tip"><div class="care-tip-icon">📚</div><div class="care-tip-text"><strong>Reproductive health education</strong>Visit the Education Center to learn about ovulation, fertilization, and reproductive health in accurate, non-alarmist terms.</div></div>
+          <div class="care-tip"><div class="care-tip-icon">⚠️</div><div class="care-tip-text"><strong>Important note</strong>CycleWise cannot confirm ovulation through calendar calculations. If ovulation timing matters for your health or family planning, consult a healthcare professional about appropriate methods.</div></div>
+        </div>
+        <div class="selfcare-content" id="sc-luteal">
+          <div class="care-tip"><div class="care-tip-icon">😴</div><div class="care-tip-text"><strong>Rest and sleep</strong>Many people find the luteal phase brings changes in sleep or energy. Prioritising rest is a valid, evidence-informed choice.</div></div>
+          <div class="care-tip"><div class="care-tip-icon">🧘</div><div class="care-tip-text"><strong>Relaxation techniques</strong>Breathing exercises, light stretching, or mindfulness may help manage stress or discomfort. These are supportive, not prescriptions.</div></div>
+          <div class="care-tip"><div class="care-tip-icon">🍽️</div><div class="care-tip-text"><strong>Regular meals</strong>Appetite changes are common during the luteal phase for some people. Eating regular meals and listening to hunger cues is generally good practice.</div></div>
+          <div class="care-tip"><div class="care-tip-icon">💬</div><div class="care-tip-text"><strong>Mood support</strong>If you experience significant mood changes in the days before your period, tracking them helps identify patterns. Recurrent severe symptoms deserve professional assessment — not self-management alone.</div></div>
+          <div class="care-tip"><div class="care-tip-icon">🩺</div><div class="care-tip-text"><strong>PMS and PMDD</strong>PMS involves common premenstrual symptoms. PMDD is a more severe condition affecting daily life — if symptoms are significantly disrupting your routine, speak with a healthcare professional.</div></div>
+        </div>
+      </div><!-- /panel-selfcare -->
+
+      <!-- PANEL: EDUCATION -->
+      <div class="page-panel" id="panel-education">
+        <div class="dash-header">
+          <h1>Education center</h1>
+          <p>Accurate, accessible menstrual health knowledge.</p>
+        </div>
+        <div class="subnav" id="eduSubnav">
+          <button class="subnav-btn active" onclick="selectEduSection('phases', this)">Cycle phases</button>
+          <button class="subnav-btn" onclick="selectEduSection('hormones', this)">Hormones</button>
+          <button class="subnav-btn" onclick="selectEduSection('symptoms', this)">Symptoms</button>
+          <button class="subnav-btn" onclick="selectEduSection('conditions', this)">Conditions</button>
+          <button class="subnav-btn" onclick="selectEduSection('health', this)">When to see a doctor</button>
+          <button class="subnav-btn" onclick="selectEduSection('myths', this)">Myths vs facts</button>
+        </div>
+
+        <!-- Phases -->
+        <div id="edu-phases" class="edu-section">
+          <div class="phase-edu">
+            <div class="phase-tabs" id="phaseTabs">
+              <button class="phase-tab active" onclick="selectPhaseTab('menstrual', this)">Menstrual</button>
+              <button class="phase-tab" onclick="selectPhaseTab('follicular', this)">Follicular</button>
+              <button class="phase-tab" onclick="selectPhaseTab('ovulation', this)">Ovulation</button>
+              <button class="phase-tab" onclick="selectPhaseTab('luteal', this)">Luteal</button>
+            </div>
+
+            <div class="phase-edu-content active" id="edu-menstrual" style="--phase-color:var(--rose)">
+              <div class="phase-edu-header">
+                <div class="phase-edu-icon" style="background:var(--rose-bg)">🌸</div>
+                <div><h2>Menstrual phase</h2><p>Cycle Day 1 — the first day of bleeding</p></div>
+              </div>
+              <p style="font-size:.9375rem;color:var(--fg-2);line-height:1.65;margin-bottom:20px">Menstruation is the shedding of the uterine lining. The first day of bleeding is cycle day 1. This phase typically lasts 2–7 days, though duration varies significantly between individuals and cycles.</p>
+              <div class="hormone-bars" style="margin-bottom:20px">
+                <div style="font-size:.8125rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3);margin-bottom:12px">Typical hormone levels</div>
+                <div class="hormone-row"><div class="hormone-name">Estrogen</div><div class="hormone-bar"><div class="hormone-fill" style="width:20%;background:var(--rose)"></div></div><div class="hormone-level" style="color:var(--rose)">Low</div></div>
+                <div class="hormone-row"><div class="hormone-name">Progesterone</div><div class="hormone-bar"><div class="hormone-fill" style="width:10%;background:var(--rose)"></div></div><div class="hormone-level" style="color:var(--rose)">Low</div></div>
+                <div class="hormone-row"><div class="hormone-name">FSH</div><div class="hormone-bar"><div class="hormone-fill" style="width:35%;background:var(--terra)"></div></div><div class="hormone-level" style="color:var(--terra)">Rising</div></div>
+                <p style="font-size:.8125rem;color:var(--fg-3);margin-top:10px">These are general patterns. Individual hormone levels vary and can only be measured through clinical testing.</p>
+              </div>
+              <div style="margin-bottom:20px"><div style="font-size:.8125rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3);margin-bottom:12px">Some people may experience</div>
+              <ul class="info-list"><li>Cramps or lower abdominal discomfort</li><li>Fatigue or lower energy</li><li>Headaches or mild back pain</li><li>Bloating</li><li>Changes in mood</li><li>Not everyone experiences significant symptoms — both high and low symptom experiences are normal</li></ul></div>
+            </div>
+
+            <div class="phase-edu-content" id="edu-follicular" style="--phase-color:var(--terra)">
+              <div class="phase-edu-header">
+                <div class="phase-edu-icon" style="background:var(--terra-bg)">🌱</div>
+                <div><h2>Follicular phase</h2><p>Days 1–13 (overlaps with menstruation)</p></div>
+              </div>
+              <p style="font-size:.9375rem;color:var(--fg-2);line-height:1.65;margin-bottom:20px">The follicular phase begins on the first day of menstruation and continues until ovulation. FSH (follicle-stimulating hormone) stimulates the ovaries to develop follicles. The dominant follicle produces increasing amounts of estrogen as it grows. The uterine lining begins to rebuild after menstruation ends.</p>
+              <div style="background:var(--terra-bg);border:1px solid var(--terra-soft);border-radius:var(--radius);padding:16px 18px;margin-bottom:20px;font-size:.875rem;color:var(--fg-2)"><strong style="color:var(--terra)">Important:</strong> The follicular phase overlaps with menstruation. When bleeding stops, a person does not automatically enter the ovulation phase — the follicular phase continues until ovulation occurs.</div>
+              <div class="hormone-bars" style="margin-bottom:20px">
+                <div style="font-size:.8125rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3);margin-bottom:12px">Typical hormone patterns</div>
+                <div class="hormone-row"><div class="hormone-name">Estrogen</div><div class="hormone-bar"><div class="hormone-fill" style="width:65%;background:var(--terra)"></div></div><div class="hormone-level" style="color:var(--terra)">Rising</div></div>
+                <div class="hormone-row"><div class="hormone-name">FSH</div><div class="hormone-bar"><div class="hormone-fill" style="width:50%;background:var(--terra)"></div></div><div class="hormone-level" style="color:var(--terra)">Active</div></div>
+                <div class="hormone-row"><div class="hormone-name">Progesterone</div><div class="hormone-bar"><div class="hormone-fill" style="width:12%;background:var(--border-2)"></div></div><div class="hormone-level" style="color:var(--fg-3)">Low</div></div>
+              </div>
+            </div>
+
+            <div class="phase-edu-content" id="edu-ovulation" style="--phase-color:var(--sage)">
+              <div class="phase-edu-header">
+                <div class="phase-edu-icon" style="background:var(--sage-bg)">✨</div>
+                <div><h2>Ovulation</h2><p>Around days 13–15 — but timing varies widely</p></div>
+              </div>
+              <p style="font-size:.9375rem;color:var(--fg-2);line-height:1.65;margin-bottom:20px">Ovulation is when a mature egg is released from an ovary. A surge in LH (luteinizing hormone) triggers the release. Estrogen levels typically peak just before ovulation. The egg is available for fertilisation for approximately 12–24 hours, though sperm can survive for several days.</p>
+              <div style="background:var(--rose-bg);border:1px solid var(--rose-soft);border-radius:var(--radius);padding:16px 18px;margin-bottom:20px;font-size:.875rem;color:var(--fg-2)"><strong style="color:var(--rose)">Important disclaimer:</strong> CycleWise cannot confirm ovulation through calendar calculations. Ovulation varies between individuals and cycles. These estimated windows are not reliable contraception or fertility-treatment guidance. Consult a healthcare professional for clinical ovulation confirmation.</div>
+              <div style="margin-bottom:20px"><div style="font-size:.8125rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3);margin-bottom:12px">Some people may notice</div>
+              <ul class="info-list"><li>Changes in cervical mucus (often clearer, more stretchy)</li><li>Mild one-sided pelvic discomfort (mittelschmerz)</li><li>Possible changes in libido</li><li>Many people notice no symptoms at all</li></ul></div>
+            </div>
+
+            <div class="phase-edu-content" id="edu-luteal" style="--phase-color:var(--lavender)">
+              <div class="phase-edu-header">
+                <div class="phase-edu-icon" style="background:var(--lav-bg)">🌙</div>
+                <div><h2>Luteal phase</h2><p>After ovulation until menstruation</p></div>
+              </div>
+              <p style="font-size:.9375rem;color:var(--fg-2);line-height:1.65;margin-bottom:20px">After ovulation, the follicle that released the egg transforms into the corpus luteum, which produces progesterone. Progesterone prepares the uterine lining for possible implantation. If pregnancy does not occur, progesterone and estrogen levels fall in the days before menstruation begins.</p>
+              <div class="hormone-bars" style="margin-bottom:20px">
+                <div style="font-size:.8125rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3);margin-bottom:12px">Typical hormone patterns</div>
+                <div class="hormone-row"><div class="hormone-name">Progesterone</div><div class="hormone-bar"><div class="hormone-fill" style="width:80%;background:var(--lavender)"></div></div><div class="hormone-level" style="color:var(--lavender)">High</div></div>
+                <div class="hormone-row"><div class="hormone-name">Estrogen</div><div class="hormone-bar"><div class="hormone-fill" style="width:50%;background:var(--lavender)"></div></div><div class="hormone-level" style="color:var(--lavender)">Moderate</div></div>
+                <div class="hormone-row"><div class="hormone-name">LH / FSH</div><div class="hormone-bar"><div class="hormone-fill" style="width:15%;background:var(--border-2)"></div></div><div class="hormone-level" style="color:var(--fg-3)">Low</div></div>
+              </div>
+              <div style="margin-bottom:20px"><div style="font-size:.8125rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3);margin-bottom:12px">Possible experiences (not guaranteed)</div>
+              <ul class="info-list"><li>Bloating or water retention</li><li>Breast tenderness</li><li>Appetite changes or food cravings</li><li>Fatigue or sleep changes</li><li>Headaches</li><li>Irritability, anxiety, or low mood in the days before menstruation (premenstrual symptoms)</li><li>Many people experience few or no premenstrual symptoms</li></ul></div>
+              <div style="background:var(--lav-bg);border:1px solid var(--plum-soft);border-radius:var(--radius);padding:16px 18px;font-size:.875rem;color:var(--fg-2)"><strong style="color:var(--lavender)">About PMS and PMDD:</strong> Premenstrual syndrome (PMS) describes a range of symptoms in the days before menstruation. PMDD (premenstrual dysphoric disorder) is a more severe condition significantly affecting daily life. If premenstrual symptoms regularly disrupt your work, relationships, or daily activities, speak with a healthcare professional — these conditions are treatable.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hormones section -->
+        <div id="edu-hormones" class="edu-section" hidden>
+          <div class="edu-grid">
+            <div class="edu-card">
+              <div class="edu-card-icon" style="background:var(--rose-bg)">🧬</div>
+              <div class="edu-tag">Hormone</div>
+              <h3>Estrogen</h3>
+              <p>Estrogen is produced primarily in the ovaries and plays a central role in developing and maintaining the reproductive system. It rises in the follicular phase, peaks just before ovulation, and falls before menstruation.</p>
+            </div>
+            <div class="edu-card">
+              <div class="edu-card-icon" style="background:var(--lav-bg)">🧬</div>
+              <div class="edu-tag">Hormone</div>
+              <h3>Progesterone</h3>
+              <p>Progesterone is produced by the corpus luteum after ovulation. Its main role is preparing the uterine lining for implantation. It falls significantly before menstruation begins, contributing to premenstrual symptoms for some people.</p>
+            </div>
+            <div class="edu-card">
+              <div class="edu-card-icon" style="background:var(--terra-bg)">🧬</div>
+              <div class="edu-tag">Hormone</div>
+              <h3>FSH — Follicle-stimulating hormone</h3>
+              <p>FSH is released by the pituitary gland and stimulates follicle development in the ovaries. It rises in the early follicular phase, triggering the growth of follicles that may contain a mature egg.</p>
+            </div>
+            <div class="edu-card">
+              <div class="edu-card-icon" style="background:var(--sage-bg)">🧬</div>
+              <div class="edu-tag">Hormone</div>
+              <h3>LH — Luteinizing hormone</h3>
+              <p>LH surges just before ovulation and triggers the release of the mature egg from the dominant follicle. LH testing kits detect this surge and are used by some people for ovulation awareness (not contraception).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Symptoms section -->
+        <div id="edu-symptoms" class="edu-section" hidden>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:32px;margin-bottom:20px">
+            <h3 style="font-family:var(--font-display);font-size:1.3rem;font-weight:500;margin-bottom:16px">Common menstrual symptoms</h3>
+            <p style="font-size:.9375rem;color:var(--fg-2);line-height:1.65;margin-bottom:20px">Not everyone experiences significant symptoms. The range of typical experiences is very wide. The symptoms listed below are <em>possible</em> experiences, not expected ones.</p>
+            <div class="edu-grid" style="margin-top:0">
+              <div class="edu-card">
+                <div class="edu-card-icon" style="background:var(--rose-bg)">🌡️</div>
+                <h3>Cramps (dysmenorrhoea)</h3>
+                <p>Caused by prostaglandins triggering uterine contractions. Can range from mild to severe. Severe cramping that interferes with daily activities deserves medical assessment.</p>
+              </div>
+              <div class="edu-card">
+                <div class="edu-card-icon" style="background:var(--terra-bg)">😮‍💨</div>
+                <h3>Bloating</h3>
+                <p>Hormone changes may affect fluid retention and digestion throughout the cycle. Bloating is common but not universal.</p>
+              </div>
+              <div class="edu-card">
+                <div class="edu-card-icon" style="background:var(--lav-bg)">😴</div>
+                <h3>Fatigue</h3>
+                <p>Fatigue may occur during menstruation or the luteal phase for some people. If fatigue is persistent or severe, it may be worth discussing with a healthcare provider.</p>
+              </div>
+              <div class="edu-card">
+                <div class="edu-card-icon" style="background:var(--sage-bg)">🧠</div>
+                <h3>Mood changes</h3>
+                <p>Some people experience emotional changes related to their cycle, particularly in the luteal phase. These are real experiences — not weakness or over-sensitivity. Severe mood disruption may indicate PMDD.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Conditions -->
+        <div id="edu-conditions" class="edu-section" hidden>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:32px;margin-bottom:20px">
+            <p style="font-size:.9375rem;color:var(--fg-2);line-height:1.65;margin-bottom:24px">The following conditions are described for educational purposes only. CycleWise cannot diagnose any condition. If you have concerns about any of these conditions, speak with a qualified healthcare professional.</p>
+            <div class="edu-grid" style="margin-top:0">
+              <div class="edu-card">
+                <div class="edu-card-icon" style="background:var(--lav-bg)">📋</div>
+                <h3>PMS</h3>
+                <p>Premenstrual syndrome involves physical and emotional symptoms in the days before menstruation, typically resolving when bleeding begins. Very common, with significant variation in severity.</p>
+              </div>
+              <div class="edu-card">
+                <div class="edu-card-icon" style="background:var(--rose-bg)">📋</div>
+                <h3>PMDD</h3>
+                <p>Premenstrual dysphoric disorder is a severe form of PMS causing significant disruption to daily life. It is a recognized medical condition with effective treatments. Requires professional diagnosis.</p>
+              </div>
+              <div class="edu-card">
+                <div class="edu-card-icon" style="background:var(--terra-bg)">📋</div>
+                <h3>PCOS</h3>
+                <p>Polycystic ovary syndrome affects hormone levels and may cause irregular cycles, among other symptoms. Requires clinical diagnosis. Not diagnosable from cycle tracking alone.</p>
+              </div>
+              <div class="edu-card">
+                <div class="edu-card-icon" style="background:var(--sage-bg)">📋</div>
+                <h3>Endometriosis</h3>
+                <p>A condition where tissue similar to the uterine lining grows outside the uterus, often causing significant pain. Frequently underdiagnosed. Severe period pain deserves medical investigation, not normalisation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- When to see a doctor -->
+        <div id="edu-health" class="edu-section" hidden>
+          <div class="alert-badge">
+            <div class="alert-icon">🚨</div>
+            <div class="alert-text">
+              <h4>Seek urgent medical attention if you experience:</h4>
+              <p>Dizziness, fainting, or unusual weakness alongside very heavy bleeding (soaking a pad or tampon every hour for two or more hours); signs of infection such as fever, unusual discharge, or severe pain.</p>
+            </div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:32px">
+            <h3 style="font-family:var(--font-display);font-size:1.3rem;font-weight:500;margin-bottom:20px">Consider scheduling an appointment if you notice:</h3>
+            <ul class="info-list" style="--phase-color:var(--plum)">
+              <li>Periods consistently lasting longer than 7 days</li>
+              <li>Bleeding heavy enough to soak through protection every 1–2 hours</li>
+              <li>Severe cramping or pelvic pain that disrupts normal activity</li>
+              <li>Bleeding between periods or after sexual intercourse</li>
+              <li>Cycles becoming significantly more irregular than your usual pattern</li>
+              <li>Going approximately 90 days without a period (when pregnancy, known hormonal treatment, or another explanation doesn't account for it)</li>
+              <li>Premenstrual symptoms severe enough to affect your work, relationships, or daily life</li>
+            </ul>
+            <p style="font-size:.875rem;color:var(--fg-3);margin-top:20px;line-height:1.6">These are general guidance points, not diagnostic criteria. Your healthcare professional is the right person to assess your individual situation. Never delay seeking care because of information from this or any other app.</p>
+          </div>
+        </div>
+
+        <!-- Myths vs facts -->
+        <div id="edu-myths" class="edu-section" hidden>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px">
+              <div style="font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);margin-bottom:8px">Myth</div>
+              <div style="font-family:var(--font-display);font-size:1.1rem;font-weight:500;margin-bottom:8px">Every person with a cycle has a 28-day cycle.</div>
+              <div style="font-size:.8125rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sage);margin-bottom:6px">Fact</div>
+              <p style="font-size:.9375rem;color:var(--fg-2);line-height:1.6">Cycle lengths typically range from 21 to 35 days, with significant variation between individuals and from cycle to cycle. 28 days is a commonly cited average, not a standard.</p>
+            </div>
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px">
+              <div style="font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);margin-bottom:8px">Myth</div>
+              <div style="font-family:var(--font-display);font-size:1.1rem;font-weight:500;margin-bottom:8px">Ovulation always happens on day 14.</div>
+              <div style="font-size:.8125rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sage);margin-bottom:6px">Fact</div>
+              <p style="font-size:.9375rem;color:var(--fg-2);line-height:1.6">Ovulation timing varies widely. It typically occurs approximately 10–16 days before the next period, but this varies between individuals and cycles. Stress, illness, travel, and other factors can shift ovulation timing.</p>
+            </div>
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px">
+              <div style="font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);margin-bottom:8px">Myth</div>
+              <div style="font-family:var(--font-display);font-size:1.1rem;font-weight:500;margin-bottom:8px">Severe period pain is just part of menstruation and doesn't need medical attention.</div>
+              <div style="font-size:.8125rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sage);margin-bottom:6px">Fact</div>
+              <p style="font-size:.9375rem;color:var(--fg-2);line-height:1.6">Period pain that disrupts daily activities is not something to dismiss. Conditions like endometriosis are significantly underdiagnosed because pain has historically been normalised. Severe pain deserves medical investigation.</p>
+            </div>
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px">
+              <div style="font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);margin-bottom:8px">Myth</div>
+              <div style="font-family:var(--font-display);font-size:1.1rem;font-weight:500;margin-bottom:8px">Every person becomes emotional or moody before their period.</div>
+              <div style="font-size:.8125rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sage);margin-bottom:6px">Fact</div>
+              <p style="font-size:.9375rem;color:var(--fg-2);line-height:1.6">Premenstrual mood changes are common but not universal. Many people experience minimal emotional changes. Attributing all emotions before a period to "hormones" dismisses real feelings and experiences.</p>
+            </div>
+          </div>
+        </div>
+      </div><!-- /panel-education -->
+
+      <!-- PANEL: PARTNER GUIDE -->
+      <div class="page-panel" id="panel-partner">
+        <div class="dash-header">
+          <h1>Partner & supporter guide</h1>
+          <p>Understanding menstruation to offer better support — without stereotypes.</p>
+        </div>
+        <div style="background:var(--plum-bg);border:1px solid var(--plum-soft);border-radius:var(--radius-lg);padding:18px 20px;margin-bottom:28px;font-size:.875rem;color:var(--fg-2)">
+          <strong style="color:var(--plum)">Privacy note:</strong> This section is educational only. It does not share any private data from another user's account. Partner sharing requires explicit consent and can be revoked at any time.
+        </div>
+        <div class="partner-guide-wrap">
+          <div class="guide-card">
+            <h3><span>🩸</span> What is menstruation?</h3>
+            <p style="font-size:.9375rem;color:var(--fg-2);line-height:1.65;margin-bottom:14px">Menstruation is the monthly shedding of the uterine lining when a pregnancy does not occur. The uterus contracts to expel this lining, which can cause cramping. Bleeding typically lasts 2–7 days.</p>
+            <p style="font-size:.9375rem;color:var(--fg-2);line-height:1.65">The experience of menstruation varies enormously. Some people have minimal symptoms; others experience significant pain, fatigue, or discomfort. Neither is unusual.</p>
+          </div>
+          <div class="guide-card">
+            <h3><span>💬</span> When she's experiencing cramps</h3>
+            <div class="guide-tips">
+              <div class="guide-tip guide-tip-do">Ask whether she'd like a heating pad or warm water bottle</div>
+              <div class="guide-tip guide-tip-do">Offer to bring water, food, or anything she needs</div>
+              <div class="guide-tip guide-tip-do">Ask whether she wants company or quiet time — don't assume</div>
+              <div class="guide-tip guide-tip-do">Take severe pain seriously, not as an overreaction</div>
+              <div class="guide-tip guide-tip-dont">Say "it's just cramps" or dismiss the pain</div>
+              <div class="guide-tip guide-tip-dont">Assume she needs you to fix it — sometimes listening is enough</div>
+            </div>
+          </div>
+          <div class="guide-card">
+            <h3><span>🧠</span> When she's experiencing mood changes</h3>
+            <div class="guide-tips">
+              <div class="guide-tip guide-tip-do">Listen without assumptions</div>
+              <div class="guide-tip guide-tip-do">Ask what would actually be helpful</div>
+              <div class="guide-tip guide-tip-do">Communicate calmly and without blame</div>
+              <div class="guide-tip guide-tip-do">Remember that her feelings are real, whatever the cause</div>
+              <div class="guide-tip guide-tip-dont">Say "you're just on your period" or blame every emotion on hormones</div>
+              <div class="guide-tip guide-tip-dont">Assume she is angry, irrational, or oversensitive</div>
+              <div class="guide-tip guide-tip-dont">Make jokes about her mood or cycle</div>
+            </div>
+          </div>
+          <div class="guide-card">
+            <h3><span>🚫</span> What not to do</h3>
+            <div class="guide-tips">
+              <div class="guide-tip guide-tip-dont">Make period-related comments in public without her consent</div>
+              <div class="guide-tip guide-tip-dont">Act disgusted or embarrassed by menstruation</div>
+              <div class="guide-tip guide-tip-dont">Assume every woman has the same experience</div>
+              <div class="guide-tip guide-tip-dont">Assume intimacy is or isn't wanted — ask</div>
+              <div class="guide-tip guide-tip-dont">Give unsolicited advice about managing her symptoms</div>
+            </div>
+          </div>
+          <div class="guide-card">
+            <h3><span>📚</span> Quick knowledge check</h3>
+            <p style="font-size:.9375rem;color:var(--fg-2);line-height:1.65;margin-bottom:16px">Test your understanding — no score, just learning.</p>
+            <div id="partnerQuiz">
+              <div class="quiz-q" id="pq1" style="margin-bottom:20px">
+                <div style="font-size:.9375rem;font-weight:500;color:var(--fg);margin-bottom:10px">1. Does every woman experience PMS?</div>
+                <div style="display:flex;flex-direction:column;gap:7px">
+                  <button class="btn btn-outline" style="justify-content:flex-start;font-weight:400;text-align:left" onclick="quizAnswer(this,'wrong')">Yes — all women get PMS before their period</button>
+                  <button class="btn btn-outline" style="justify-content:flex-start;font-weight:400;text-align:left" onclick="quizAnswer(this,'correct')">No — premenstrual symptoms vary widely and not everyone experiences them</button>
+                  <button class="btn btn-outline" style="justify-content:flex-start;font-weight:400;text-align:left" onclick="quizAnswer(this,'wrong')">Only women with irregular cycles get PMS</button>
+                </div>
+              </div>
+              <div class="quiz-q" id="pq2" style="margin-bottom:20px">
+                <div style="font-size:.9375rem;font-weight:500;color:var(--fg);margin-bottom:10px">2. If your partner has severe period pain, you should:</div>
+                <div style="display:flex;flex-direction:column;gap:7px">
+                  <button class="btn btn-outline" style="justify-content:flex-start;font-weight:400;text-align:left" onclick="quizAnswer(this,'wrong')">Tell her it's normal and she'll be fine</button>
+                  <button class="btn btn-outline" style="justify-content:flex-start;font-weight:400;text-align:left" onclick="quizAnswer(this,'correct')">Take it seriously and encourage medical attention if it disrupts her daily life</button>
+                  <button class="btn btn-outline" style="justify-content:flex-start;font-weight:400;text-align:left" onclick="quizAnswer(this,'wrong')">Suggest she just needs to exercise more</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /panel-partner -->
+
+      <!-- PANEL: AI GUIDE -->
+      <div class="page-panel" id="panel-aiguide">
+        <div class="dash-header">
+          <h1>Cycle Guide</h1>
+          <p>An educational assistant for cycle questions. Never a substitute for medical care.</p>
+        </div>
+        <div class="ai-guide-wrap">
+          <div class="ai-disclaimer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Cycle Guide answers educational questions only. It does not diagnose, prescribe, or confirm medical findings. It never transmits your private health logs to external services without your consent.
+          </div>
+          <div class="chat-history" id="chatHistory">
+            <div class="chat-msg">
+              <div class="chat-avatar ai">CG</div>
+              <div class="chat-bubble ai">Hello! I'm Cycle Guide. I can help you understand your cycle, explain what different hormones do, or answer general menstrual health questions. What would you like to learn about today?</div>
+            </div>
+          </div>
+          <div class="suggested-qs" id="suggestedQs">
+            <button class="suggested-q" onclick="sendSuggestedQ(this)">What phase am I in?</button>
+            <button class="suggested-q" onclick="sendSuggestedQ(this)">What is progesterone?</button>
+            <button class="suggested-q" onclick="sendSuggestedQ(this)">Why might I have bloating?</button>
+            <button class="suggested-q" onclick="sendSuggestedQ(this)">When should I see a doctor?</button>
+            <button class="suggested-q" onclick="sendSuggestedQ(this)">What is PMS?</button>
+          </div>
+          <div class="chat-input-row">
+            <input class="chat-input" id="chatInput" type="text" placeholder="Ask a cycle or health question…" onkeydown="if(event.key==='Enter')sendChatMsg()">
+            <button class="chat-send" onclick="sendChatMsg()" aria-label="Send">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+        </div>
+      </div><!-- /panel-aiguide -->
+
+/*__SETTINGS_PANEL__*/
+
+    </main>
+  </div>
+</div><!-- /view-app -->
+
+<!--__JOURNEY_OVERLAY-->
+<!--__DIALOGS-->
+
+<!-- Toast -->
+<div class="toast" id="toastEl" role="status" aria-live="polite"></div>
+
+<!-- ============================================================ SCRIPTS -->
+<script>
+/*__SCRIPTS__*/
+</script>

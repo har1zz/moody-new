@@ -1,0 +1,114 @@
+      <!-- PANEL: DASHBOARD -->
+      <div class="page-panel active" id="panel-dashboard">
+        <div class="disclaimer-banner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          CycleWise provides estimated information based on your logged data. All predictions are estimates and are not medical advice. Consult a healthcare professional for any health concerns.
+        </div>
+
+        <div class="dash-header">
+          <h1 id="dashGreeting">Good morning</h1>
+          <p id="dash-date"></p>
+        </div>
+
+        <!-- Cycle hero -->
+        <div class="cycle-hero">
+          <div class="cycle-ring-wrap">
+            <svg class="cycle-ring-svg" viewBox="0 0 160 160" aria-hidden="true">
+              <circle class="cycle-ring-track" cx="80" cy="80" r="66"/>
+              <circle class="cycle-ring-fill" id="cycleRingFill" cx="80" cy="80" r="66"
+                stroke-dasharray="414.69"
+                stroke-dashoffset="414.69"/>
+            </svg>
+            <div class="cycle-ring-center">
+              <div class="cycle-day-num" id="cycleDayNum">–</div>
+              <div class="cycle-day-label">Cycle day</div>
+            </div>
+          </div>
+          <div class="cycle-info">
+            <h2 id="phaseTitle">Let’s start your cycle</h2>
+            <p id="phaseDesc">Log the first day of your most recent period and CycleWise will estimate your cycle day, phase and next period.</p>
+            <div class="cycle-tags" id="cycleTags"></div>
+            <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+              <button class="log-period-btn" type="button" onclick="openPeriodDialog({date: cwFmt(cwToday())})">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Log period
+              </button>
+              <button class="btn btn-outline" type="button" style="font-size:.875rem" onclick="showPanel('checkin')">
+                Today's check-in →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!--__JOURNEY_DASH__-->
+
+        <!-- Stats -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-label">Avg. cycle length</div>
+            <div class="stat-value" id="statCycle">—</div>
+            <div class="stat-sub" id="statCycleSub"></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Avg. period length</div>
+            <div class="stat-value" id="statPeriod">—</div>
+            <div class="stat-sub" id="statPeriodSub"></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Days until est. next period</div>
+            <div class="stat-value" style="color:var(--accent)" id="statUntil">—</div>
+            <div class="stat-sub" id="statUntilSub"></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Logs this cycle</div>
+            <div class="stat-value" id="statLogs">0</div>
+            <div class="stat-sub" id="statLogsSub"></div>
+          </div>
+        </div>
+
+        <!-- Phase bar -->
+        <div class="phase-timeline">
+          <div class="timeline-header">
+            <div class="timeline-title">Your cycle overview</div>
+            <span style="font-size:.8125rem;color:var(--fg-3)" id="phaseTimelineSub">28-day example</span>
+          </div>
+          <div class="phase-bar" id="phaseBar" onclick="showPanel('education')" role="button" tabindex="0" aria-label="Open the education center" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPanel('education')}">
+            <div class="phase-seg menstrual" title="Menstrual phase">M</div>
+            <div class="phase-seg follicular" title="Follicular phase">Follicular</div>
+            <div class="phase-seg ovulation" title="Ovulation (estimated)">O</div>
+            <div class="phase-seg luteal" title="Luteal phase">Luteal</div>
+          </div>
+          <div class="phase-pointer">
+            <div class="phase-pointer-line" id="phasePtrL" style="flex:0"></div>
+            <div class="phase-pointer-dot"></div>
+            <div style="font-size:.75rem;color:var(--fg-2);font-weight:500;white-space:nowrap" id="phasePtrLabel">Log a period to see where you are</div>
+            <div class="phase-pointer-line" id="phasePtrR" style="flex:3"></div>
+          </div>
+          <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:6px;font-size:.8125rem;color:var(--fg-3)"><span style="width:12px;height:12px;background:var(--rose);border-radius:3px;display:block"></span>Menstrual</div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:.8125rem;color:var(--fg-3)"><span style="width:12px;height:12px;background:var(--terra);border-radius:3px;display:block"></span>Follicular</div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:.8125rem;color:var(--fg-3)"><span style="width:12px;height:12px;background:var(--sage);border-radius:3px;display:block"></span>Ovulation (est.)</div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:.8125rem;color:var(--fg-3)"><span style="width:12px;height:12px;background:var(--lavender);border-radius:3px;display:block"></span>Luteal</div>
+          </div>
+        </div>
+
+        <!-- Check-in prompt -->
+        <div class="checkin-card" id="checkinCard" onclick="showPanel('checkin')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPanel('checkin')}">
+          <h3>Today's check-in</h3>
+          <p id="checkinCardText">You haven't logged today yet. It takes less than a minute.</p>
+          <div class="btn-checkin" id="checkinCardBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span> Check in now</span>
+          </div>
+        </div>
+
+        <!-- Reminder opt-in prompt -->
+        <div class="rem-prompt" id="remPrompt" hidden>
+          <div class="rem-ic" aria-hidden="true">🔔</div>
+          <div class="rem-txt"><strong>Want a gentle daily reminder?</strong><span>We can remind you to fill in your check-in each evening. You choose the time.</span></div>
+          <div class="rem-actions">
+            <button class="btn btn-primary" type="button" onclick="remEnable(true)">Turn on reminders</button>
+            <button class="btn btn-ghost" type="button" onclick="remPromptDismiss()">Not now</button>
+          </div>
+        </div>
+      </div><!-- /panel-dashboard -->

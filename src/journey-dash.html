@@ -1,0 +1,28 @@
+        <!-- 3D Cycle Journey — featured dashboard section -->
+        <section class="jd" id="journeyDash" aria-labelledby="jdTitle">
+          <div class="jd-copy">
+            <div class="jd-eyebrow"><span class="jd-dot" aria-hidden="true"></span>New · Interactive 3D</div>
+            <h2 class="jd-title" id="jdTitle">Explore What's Happening Inside Your Body</h2>
+            <p class="jd-sub">Discover what's happening throughout your menstrual cycle, from hormonal changes to the biological processes inside your body.</p>
+
+            <div class="jd-now" id="jdNow">
+              <div class="jd-now-label" id="jdNowLabel">General preview</div>
+              <div class="jd-now-title" id="jdNowTitle">Follow an example 28-day cycle</div>
+              <p class="jd-now-desc" id="jdNowDesc">Log your last period to see your estimated cycle day here. Until then, this is a general educational preview, not information about you.</p>
+            </div>
+
+            <div class="jd-phases" id="jdPhases" role="list" aria-label="The four phases of the menstrual cycle"></div>
+
+            <div class="jd-actions">
+              <button class="btn btn-primary btn-lg jd-cta" id="jdCta" type="button" onclick="openJourney()">Explore Your Cycle Journey <span aria-hidden="true">→</span></button>
+            </div>
+            <p class="jd-fine" id="jdFine">The 3D model is a schematic teaching illustration of a typical 28-day cycle. Real cycles vary in length and timing.</p>
+          </div>
+
+          <div class="jd-stage" id="jdStage">
+            <canvas id="jdCanvas" role="img" aria-label="Slowly swaying 3D cutaway illustration of the uterus, fallopian tubes and ovaries" tabindex="-1"></canvas>
+            <div class="jd-stage-msg" id="jdStageMsg">Loading 3D model…</div>
+            <div class="jd-badge" id="jdBadge">Illustrative model</div>
+            <button class="jd-open" type="button" onclick="openJourney()" aria-label="Open the interactive 3D cycle journey"><span>Tap to explore</span></button>
+          </div>
+        </section>

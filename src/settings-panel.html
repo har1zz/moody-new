@@ -1,0 +1,97 @@
+      <!-- PANEL: SETTINGS -->
+      <div class="page-panel" id="panel-settings">
+        <div class="dash-header">
+          <h1>Account & settings</h1>
+          <p>Your data, your control.</p>
+        </div>
+        <div style="max-width:600px;display:flex;flex-direction:column;gap:16px">
+
+          <div class="set-card">
+            <h3>Account</h3>
+            <p class="set-note" id="setEmail"></p>
+            <p class="set-note" id="setConn" style="margin-bottom:14px"></p>
+            <div class="form-group">
+              <label class="form-label" for="setName">Display name</label>
+              <input class="form-input" id="setName" type="text" maxlength="60" autocomplete="name">
+            </div>
+            <button class="btn btn-outline" type="button" onclick="saveName()">Save name</button>
+          </div>
+
+          <div class="set-card">
+            <h3>Cycle basics</h3>
+            <p class="set-note">Used for estimates until you have logged enough cycles. Leave blank if you’re not sure.</p>
+            <div class="set-grid">
+              <div class="form-group">
+                <label class="form-label" for="setPeriod">Typical period (days)</label>
+                <input class="form-input" id="setPeriod" type="number" min="1" max="14" inputmode="numeric" placeholder="e.g. 5">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="setCycle">Typical cycle (days)</label>
+                <input class="form-input" id="setCycle" type="number" min="15" max="90" inputmode="numeric" placeholder="e.g. 28">
+              </div>
+            </div>
+            <button class="btn btn-outline" type="button" onclick="saveCycleBasics()">Save cycle basics</button>
+          </div>
+
+          <div class="set-card">
+            <h3>Daily check-in reminder</h3>
+            <div class="set-row" style="margin-bottom:14px">
+              <div>
+                <div class="set-title">Remind me to check in</div>
+                <div class="set-note">If you haven’t filled in today’s check-in by your chosen time.</div>
+              </div>
+              <button class="pill-toggle" id="togRem" type="button" aria-pressed="false" onclick="toggleReminders()">Off</button>
+            </div>
+            <div class="form-group" style="max-width:200px">
+              <label class="form-label" for="remTime">Reminder time</label>
+              <input class="form-input" id="remTime" type="time" value="20:00" onchange="saveReminderTime()">
+            </div>
+            <p class="set-note" id="remStatus" role="status"></p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+              <button class="btn btn-outline" type="button" id="remPermBtn" onclick="enableDeviceNotifs()" hidden>Allow device notifications</button>
+              <button class="btn btn-outline" type="button" id="remTest" onclick="testReminder()">Send a test reminder</button>
+            </div>
+          </div>
+
+          <div class="set-card">
+            <h3>Privacy controls</h3>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div class="set-row">
+                <div>
+                  <div class="set-title">Partner sharing</div>
+                  <div class="set-note">Share selected cycle information with a partner (off by default)</div>
+                </div>
+                <button class="pill-toggle" id="togPartner" type="button" aria-pressed="false" onclick="toggleSetting('togPartner','partner_sharing')">Off</button>
+              </div>
+              <div class="set-row">
+                <div>
+                  <div class="set-title">Discreet notifications</div>
+                  <div class="set-note">Reminders won't mention your period or cycle</div>
+                </div>
+                <button class="pill-toggle" id="togDiscreet" type="button" aria-pressed="true" onclick="toggleSetting('togDiscreet','discreet_notifications')">On</button>
+              </div>
+            </div>
+            <p class="set-note" style="margin-top:14px"><button class="link-btn" type="button" onclick="openInfo('privacy')">Read the privacy summary</button></p>
+          </div>
+
+          <div class="set-card">
+            <h3>Your data</h3>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <button class="btn btn-outline" type="button" style="justify-content:flex-start" onclick="exportData()">Export all my data</button>
+              <button type="button" id="delStart" class="btn danger-btn" onclick="document.getElementById('delConfirm').hidden=false;this.hidden=true">Delete my account and all data</button>
+              <div id="delConfirm" class="del-confirm" hidden>
+                <p><strong>This permanently deletes your account, logs and settings.</strong> It can’t be undone.</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap">
+                  <button class="btn danger-btn" type="button" id="delYes" onclick="deleteAccountNow()">Yes, delete everything</button>
+                  <button class="btn btn-outline" type="button" onclick="document.getElementById('delConfirm').hidden=true;document.getElementById('delStart').hidden=false">Cancel</button>
+                </div>
+              </div>
+            </div>
+            <p class="set-note" style="margin-top:14px">Your data is stored securely and never sold or shared with advertisers. You can export or delete it at any time.</p>
+          </div>
+
+          <div class="set-card">
+            <button class="btn btn-ghost" type="button" id="signOutBtn" onclick="signOut()" style="color:var(--rose)">← Sign out</button>
+          </div>
+        </div>
+      </div><!-- /panel-settings -->
