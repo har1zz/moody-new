@@ -208,7 +208,7 @@ function cwBlankSettings() {
   return {
     typical_period_days: null, typical_cycle_days: null, regularity: null, context: null,
     partner_sharing: false, discreet_notifications: true, onboarding_complete: false,
-    reminder_enabled: false, reminder_time: '20:00'
+    reminder_enabled: false, reminder_time: '20:00', reminder_style: 'sweet'
   };
 }
 

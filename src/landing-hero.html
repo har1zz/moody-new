@@ -1,0 +1,79 @@
+  <!-- HERO -->
+  <section class="hero hero-dark" id="top-hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-orb hero-orb-3"></div>
+      <div class="petals" id="petals"></div>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-dot"></span>
+          Your cycle, understood
+        </div>
+        <h1><span class="hl hl-1">Know your body.</span><br><em class="hl hl-2">Trust your cycle.</em></h1>
+        <p class="hero-sub hl hl-3">A warm, thoughtful space for cycle tracking, menstrual health education, and genuine self-understanding — built for everyone who menstruates.</p>
+        <div class="hero-actions hl hl-4">
+          <button class="btn btn-primary btn-lg" type="button" onclick="showView('signup')">Start tracking for free</button>
+          <button class="btn btn-outline btn-lg" type="button" onclick="openGuest()">Explore the app</button>
+        </div>
+        <div class="hero-trust hl hl-5">
+          <span class="hero-trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Private by design</span>
+          <span class="hero-trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>No data selling</span>
+          <span class="hero-trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Medically responsible</span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Interactive 3D illustration of the female reproductive system, slowly rotating through a typical cycle">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <canvas id="heroCanvas" class="hero-canvas" role="img" aria-label="3D model of the uterus and ovaries"></canvas>
+        <div class="hero-chip hero-chip-a" id="heroChip" aria-live="off"><span class="dot" id="heroChipDot"></span><span id="heroChipText">Day 1 · Menstrual phase</span></div>
+        <div class="hero-chip hero-chip-b">Illustrative model, not a prediction</div>
+        <div class="hero-fallback" id="heroFallback" hidden>🌸</div>
+      </div>
+    </div>
+    <a class="hero-scroll" href="#journey-landing" onclick="goLanding('journey-landing');return false;" aria-label="Scroll to the 3D journey">
+      <span>Explore the journey</span>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+  </section>
+
+  <!-- 3D JOURNEY SHOWCASE -->
+  <section class="show-dark" id="journey-landing">
+    <div class="container gutter">
+      <div class="show-head reveal">
+        <div class="section-label">Interactive · no account needed</div>
+        <h2 class="section-title">See what’s happening inside your body.</h2>
+        <p class="section-sub">Drag the day slider to watch a typical 28-day cycle unfold: the uterine lining, the ovaries, and the hormones behind it all. Rotate the model, zoom, and tap an organ.</p>
+      </div>
+      <div class="show-grid reveal">
+        <div class="show-stage">
+          <canvas id="showCanvas" class="show-canvas" role="img" aria-label="Interactive 3D model of the uterus and ovaries"></canvas>
+          <div class="show-msg" id="showMsg" hidden></div>
+          <div class="show-hint" aria-hidden="true">Drag to rotate · scroll or pinch to zoom</div>
+        </div>
+        <div class="show-panel">
+          <div class="show-phase" id="showPhase"><span class="dot"></span><span id="showPhaseText">Menstrual phase · Days 1–5</span></div>
+          <div class="show-day" id="showDay">Day 1</div>
+          <h3 class="show-title" id="showTitle">Menstruation begins</h3>
+          <p class="show-text" id="showText"></p>
+          <div class="show-controls">
+            <button class="show-play" id="showPlay" type="button" onclick="showTogglePlay()" aria-label="Play the cycle animation">▶</button>
+            <input type="range" id="showSlider" min="1" max="28" step="0.1" value="1" aria-label="Cycle day, 1 to 28 (illustrative example)" oninput="showSetDay(parseFloat(this.value),true)">
+          </div>
+          <div class="show-checks" role="group" aria-label="Jump to a point in the cycle">
+            <button type="button" onclick="showSetDay(1,true)">Day 1</button>
+            <button type="button" onclick="showSetDay(7,true)">Day 7</button>
+            <button type="button" onclick="showSetDay(14,true)">Day 14</button>
+            <button type="button" onclick="showSetDay(21,true)">Day 21</button>
+          </div>
+          <p class="show-fine">An educational example. Real cycles vary in length, and day 14 isn’t everyone’s ovulation day. This is not a prediction or medical advice.</p>
+          <div class="show-cta">
+            <button class="btn btn-primary" type="button" onclick="openJourney()">Open the full 3D journey →</button>
+            <button class="btn show-ghost" type="button" onclick="showView('signup')">Track my own cycle</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+

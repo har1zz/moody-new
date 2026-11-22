@@ -1,0 +1,33 @@
+/* ============================================================ CARE: bloom, streak, reply, style chips */
+.care-card { display: flex; gap: 22px; align-items: center; margin-top: 20px; padding: 22px 24px; border-radius: var(--radius-xl); background: linear-gradient(135deg, var(--rose-bg), var(--plum-bg)); border: 1px solid var(--plum-soft); }
+.care-bloom { flex: none; color: var(--fg-3); }
+.care-info { min-width: 0; }
+.care-eyebrow { font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+.care-info h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 500; color: var(--fg); margin-bottom: 4px; }
+.care-info p { font-size: .9rem; color: var(--fg-2); line-height: 1.5; }
+.care-info .care-streak { margin-top: 8px; font-weight: 500; color: var(--fg); }
+.care-dots { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.cdot { width: 28px; height: 28px; border-radius: 50%; border: 1.5px dashed var(--border-2); display: inline-flex; align-items: center; justify-content: center; font-size: .65rem; color: var(--fg-3); background: transparent; }
+.cdot i { font-style: normal; }
+.cdot.on { background: linear-gradient(135deg, #e58ab0, #a98be6); border: 0; color: #fff; }
+.cdot.today { outline: 2px solid var(--accent); outline-offset: 2px; }
+.flower .petal-f { transform-origin: 50px 50px; }
+.flower .petal-f.on { filter: drop-shadow(0 1px 1.5px rgba(120, 50, 120, .25)); }
+.flower .petal-f.new { animation: petalGrow .9s cubic-bezier(.3,1.4,.5,1) both .25s; transform-box: fill-box; transform-origin: 50% 100%; }
+.flower.full { animation: flowerSpin 14s linear infinite; }
+@keyframes petalGrow { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes flowerSpin { to { transform: rotate(360deg); } }
+.care-dlg { text-align: center; max-width: 400px; }
+.care-flower { display: flex; justify-content: center; margin: 2px 0 6px; color: var(--fg-3); }
+.care-reply { font-size: .95rem; color: var(--fg-2); line-height: 1.6; margin: 6px 0 12px; }
+.care-tip { text-align: left; font-size: .88rem; line-height: 1.5; padding: 12px 14px; border-radius: var(--radius); background: var(--accent-bg); color: var(--fg); }
+.care-streak-line { margin-top: 12px; font-size: .85rem; font-weight: 500; color: var(--accent); }
+.style-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 10px; margin-top: 8px; }
+.style-chip { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 12px; border-radius: var(--radius); border: 1.5px solid var(--border); background: var(--bg-2); color: var(--fg); cursor: pointer; font: inherit; }
+.style-chip span { font-size: 1.3rem; } .style-chip b { font-size: .9rem; font-weight: 600; } .style-chip small { font-size: .74rem; color: var(--fg-3); }
+.style-chip:hover:not(:disabled) { border-color: var(--accent); }
+.style-chip[aria-checked="true"] { border-color: var(--accent); background: var(--accent-bg); box-shadow: 0 0 0 3px var(--accent-bg); }
+.style-chip:disabled { opacity: .5; cursor: not-allowed; }
+.rem-preview { margin-top: 12px; font-style: italic; }
+@media (max-width: 520px) { .care-card { flex-direction: column; text-align: center; } .care-dots { justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .flower.full, .flower .petal-f.new { animation: none; } }

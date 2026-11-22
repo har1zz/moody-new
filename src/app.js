@@ -360,6 +360,7 @@ function renderDashboard() {
   $id('checkinCardBtn').querySelector('span').textContent = logged ? ' Update today’s log' : ' Check in now';
   var badge = document.querySelector('#nav-checkin .badge');
   if (badge) badge.hidden = logged;
+  renderCare();
   remPromptUpdate();
   renderReminderBanner();
   if (typeof jdRefresh === 'function') jdRefresh();
@@ -577,9 +578,8 @@ async function saveCheckin() {
   var btn = $id('ci-save'); setBusy(btn, true, 'Saving…');
   try {
     await CW.adapter.saveLog(cwFmt(cwToday()), { moods: moods, symptoms: syms, energy: energy, flow: flow, notes: notes || null });
-    showToast('Today’s log saved');
     renderDashboard(); renderInsights();
-    setTimeout(function () { showPanel('dashboard'); }, 700);
+    showCareDialog({ moods: moods, symptoms: syms, energy: energy, flow: flow });
   } catch (e) { console.error(e); showToast('Could not save: ' + e.message); }
   setBusy(btn, false);
 }
@@ -776,16 +776,7 @@ function remDue() {
   var n = new Date(), t = remTimeParts();
   return n.getHours() * 60 + n.getMinutes() >= t.h * 60 + t.m;
 }
-function remMessage() {
-  if (!CW.settings || CW.settings.discreet_notifications !== false) {
-    return { title: 'CycleWise', body: 'Your daily check-in is ready. It only takes a minute.' };
-  }
-  var c = cwCompute(), inPeriod = c && !c.stale && c.day <= c.periodLength;
-  return {
-    title: 'CycleWise check-in',
-    body: inPeriod ? 'You haven’t filled in today’s check-in yet. How’s your period going today?' : 'You haven’t filled in today’s check-in yet. How are you feeling today?'
-  };
-}
+function remMessage(offset) { return careReminder(offset); }
 function remAskPermission() {
   if (!remSupported()) return Promise.resolve('unsupported');
   if (Notification.permission !== 'default') return Promise.resolve(Notification.permission);
@@ -866,13 +857,15 @@ async function enableDeviceNotifs() {
   showToast(p === 'granted' ? 'Device notifications enabled' : 'Notifications are blocked in your browser settings');
 }
 function testReminder() {
-  var m = remMessage();
+  REM.testN = (REM.testN || 0) + 1;
+  var m = remMessage(REM.testN);
   if (!remShowSystem(m)) showToast(m.body);
 }
 function renderReminderSettings() {
   var on = !!(CW.settings && CW.settings.reminder_enabled), ok = remAvailable();
   var t = $id('togRem'); t.setAttribute('aria-pressed', String(on)); t.textContent = on ? 'On' : 'Off'; t.disabled = !ok;
   $id('remTime').value = (CW.settings && CW.settings.reminder_time) || '20:00'; $id('remTime').disabled = !ok;
+  renderStylePicker();
   var perm = remPerm(), st = $id('remStatus');
   var msg;
   if (!ok) msg = 'Create an account to turn on reminders.';
@@ -887,6 +880,7 @@ function renderReminderSettings() {
 
 // ============================================================ BOOT
 (async function boot() {
+  try { initLanding(); } catch (e) { console.error(e); }
   try {
     await CW.connect();
     var restored = await CW.restoreSession();

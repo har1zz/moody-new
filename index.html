@@ -4,6 +4,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>document.documentElement.classList.add("js")</script>
 <style>
 /* ============================================================
    DESIGN SYSTEM — CycleWise
@@ -1463,6 +1464,181 @@ button.jv-chip:hover { background: var(--jv-card2); color: #fff; }
   .jv-panel { scroll-behavior: auto; }
 }
 
+/* ============================================================ LANDING v2 — dark hero, showcase, preview, motion */
+.hero.hero-dark {
+  --h-fg: #fbf4ff; --h-fg2: rgba(251,244,255,.78); --h-fg3: rgba(251,244,255,.6);
+  background: radial-gradient(1200px 700px at 78% 28%, rgba(214,111,160,.38), transparent 60%),
+              radial-gradient(900px 600px at 8% 90%, rgba(123,94,167,.5), transparent 60%),
+              linear-gradient(155deg, #150b24 0%, #261040 42%, #3d1a52 72%, #6a2858 100%);
+  color: var(--h-fg);
+  justify-content: center;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 110px);
+  padding-bottom: 90px;
+}
+.hero-dark .hero-orb { opacity: .45; filter: blur(90px); }
+.hero-dark .hero-orb-1 { background: #c05a97; }
+.hero-dark .hero-orb-2 { background: #6f4bc2; }
+.hero-dark .hero-orb-3 { background: #f0a1b8; opacity: .18; }
+.hero-grid { position: relative; z-index: 1; width: 100%; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: 32px; align-items: center; }
+.hero-dark .hero-content { max-width: none; text-align: left; }
+.hero-dark h1 { color: var(--h-fg); font-size: clamp(2.6rem, 5.6vw, 4.9rem); }
+.hero-dark h1 em { background: linear-gradient(100deg, #ffc2d8 0%, #d9b6ff 60%, #b9a0ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-right: .06em; }
+.hero-dark .hero-sub { color: var(--h-fg2); margin: 0 0 34px; max-width: 520px; }
+.hero-dark .hero-actions { justify-content: flex-start; margin-bottom: 40px; }
+.hero-dark .hero-trust { justify-content: flex-start; gap: 18px; }
+.hero-dark .hero-trust-item { color: var(--h-fg3); }
+.hero-dark .hero-trust-item svg { color: #a8dcb4; }
+.hero-dark .hero-eyebrow { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); color: #f2e3ff; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.hero-dark .hero-eyebrow-dot { background: #ffb3cf; }
+.hero-dark .btn-primary, .show-dark .btn-primary, .cta-box .btn-primary { background: linear-gradient(135deg, #8d62d6 0%, #c45f9f 100%); color: #fff; border: 0; box-shadow: 0 8px 28px rgba(196,95,159,.38), inset 0 1px 0 rgba(255,255,255,.25); }
+.hero-dark .btn-primary:hover, .show-dark .btn-primary:hover { opacity: 1; transform: translateY(-2px); box-shadow: 0 12px 34px rgba(196,95,159,.5), inset 0 1px 0 rgba(255,255,255,.3); }
+.hero-dark .btn-outline, .show-dark .show-ghost { background: rgba(255,255,255,.08); color: #fff; border: 1.5px solid rgba(255,255,255,.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.hero-dark .btn-outline:hover, .show-dark .show-ghost:hover { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.6); }
+.hero-visual { position: relative; width: 100%; max-width: 580px; aspect-ratio: 1 / 1; margin: 0 auto; }
+.hero-glow { position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, rgba(255,150,190,.45) 0%, rgba(160,110,255,.25) 45%, transparent 70%); filter: blur(30px); animation: heroGlow 6s ease-in-out infinite; }
+.hero-canvas { position: relative; width: 100%; height: 100%; display: block; }
+.hero-fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 7rem; }
+.hero-fallback[hidden] { display: none; }
+.hero-chip { position: absolute; display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 100px; font-size: .78rem; font-weight: 500; color: #fff; background: rgba(30,14,48,.55); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); white-space: nowrap; }
+.hero-chip .dot, .show-phase .dot { width: 8px; height: 8px; border-radius: 50%; background: #E58A93; box-shadow: 0 0 10px currentColor; }
+.hero-chip-a { top: 6%; left: 2%; animation: floatY 5s ease-in-out infinite; }
+.hero-chip-b { bottom: 6%; right: 2%; font-size: .72rem; color: rgba(255,255,255,.8); animation: floatY 6s ease-in-out -2s infinite; }
+.hero-scroll { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.65); z-index: 2; cursor: pointer; }
+.hero-scroll svg { animation: bob 1.8s ease-in-out infinite; }
+.hero-scroll:hover { color: #fff; }
+
+/* animated headline */
+.hl { display: inline-block; opacity: 0; animation: hlIn .8s cubic-bezier(.2,.7,.2,1) forwards; }
+.hero-sub.hl { display: block; }
+.hero-actions.hl, .hero-trust.hl { display: flex; }
+.hl-1 { animation-delay: .1s; } .hl-2 { animation-delay: .3s; } .hl-3 { animation-delay: .5s; } .hl-4 { animation-delay: .65s; } .hl-5 { animation-delay: .8s; }
+@keyframes hlIn { from { opacity: 0; transform: translateY(22px); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+@keyframes heroGlow { 0%,100% { opacity: .75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+
+/* floating petals */
+.petals { position: absolute; inset: 0; overflow: hidden; }
+.petal { position: absolute; top: -8%; width: var(--s); height: calc(var(--s) * 1.3); background: linear-gradient(135deg, rgba(255,190,214,.85), rgba(214,150,255,.5)); border-radius: 80% 0 80% 0; opacity: 0; animation: petalFall var(--d) linear var(--delay) infinite; filter: blur(.3px); }
+@keyframes petalFall { 0% { transform: translate3d(0,0,0) rotate(0deg); opacity: 0; } 10% { opacity: .75; } 90% { opacity: .5; } 100% { transform: translate3d(var(--x), 115vh, 0) rotate(360deg); opacity: 0; } }
+
+/* scroll reveal */
+.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 90ms); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* showcase */
+.show-dark { position: relative; padding: 96px 0; color: #f6eefc; background: linear-gradient(180deg, #6a2858 0%, #2a1241 22%, #170b27 100%); overflow: hidden; }
+.show-dark::before { content: ''; position: absolute; width: 700px; height: 700px; left: -200px; top: 30%; background: radial-gradient(circle, rgba(141,98,214,.35), transparent 65%); filter: blur(40px); pointer-events: none; }
+.show-dark .container { position: relative; }
+.show-head { max-width: 640px; margin-bottom: 40px; }
+.show-dark .section-label { color: #ffb9d6; }
+.show-dark .section-title { color: #fff; }
+.show-dark .section-sub { color: rgba(246,238,252,.78); }
+.show-grid { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 24px; align-items: stretch; }
+.show-stage { position: relative; min-height: 460px; border-radius: 28px; background: radial-gradient(circle at 50% 40%, #3a1a55 0%, #1b0d2d 70%); border: 1px solid rgba(255,255,255,.12); overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.08); }
+.show-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+.show-canvas:active { cursor: grabbing; }
+.show-hint { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-size: .75rem; color: rgba(255,255,255,.55); pointer-events: none; }
+.show-msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; font-size: .9rem; color: rgba(255,255,255,.8); }
+.show-msg[hidden] { display: none; }
+.show-panel { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 28px; padding: 28px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.show-phase { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 6px 12px; border-radius: 100px; font-size: .72rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #fff; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.08); }
+.show-day { font-family: var(--font-display); font-size: 3.4rem; line-height: 1; font-weight: 500; color: #fff; }
+.show-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; color: #ffd9e8; }
+.show-text { font-size: .92rem; line-height: 1.6; color: rgba(246,238,252,.82); }
+.show-controls { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
+.show-play { width: 46px; height: 46px; flex: none; border-radius: 50%; border: 0; background: linear-gradient(135deg, #a77cf0, #e078b0); color: #fff; font-size: 1rem; cursor: pointer; box-shadow: 0 6px 20px rgba(196,95,159,.45); }
+.show-play:hover { transform: scale(1.06); }
+.show-dark input[type=range] { flex: 1; min-width: 0; accent-color: #e48ab9; height: 28px; cursor: pointer; }
+.show-checks { display: flex; gap: 8px; flex-wrap: wrap; }
+.show-checks button { padding: 7px 14px; border-radius: 100px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.06); color: #fff; font-size: .8rem; cursor: pointer; }
+.show-checks button:hover { background: rgba(255,255,255,.16); }
+.show-fine { font-size: .74rem; line-height: 1.5; color: rgba(246,238,252,.58); margin-top: 6px; }
+.show-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 10px; }
+
+/* app preview */
+.preview-section { padding: 96px 0; background: var(--bg); }
+.preview-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); gap: 56px; align-items: center; }
+.tick-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; margin: 0 0 20px; }
+.tick-list li { display: flex; align-items: center; gap: 12px; font-size: .98rem; color: var(--fg-2); }
+.tick-list li span { width: 36px; height: 36px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: var(--accent-bg); font-size: 1.1rem; }
+.mock { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; box-shadow: 0 30px 70px rgba(80,40,110,.18), 0 6px 18px rgba(80,40,110,.08); overflow: hidden; transform: perspective(1400px) rotateY(-5deg) rotateX(2deg); transition: transform .5s; }
+.mock:hover { transform: perspective(1400px) rotateY(0) rotateX(0); }
+.mock-bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; background: var(--bg-2); border-bottom: 1px solid var(--border); }
+.mock-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--border-2); }
+.mock-bar span { margin-left: 10px; font-size: .75rem; color: var(--fg-3); }
+.mock-body { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.mock-top { display: flex; align-items: center; gap: 18px; padding: 16px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--border); }
+.mock-ring { position: relative; width: 92px; height: 92px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.mock-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.mock-ring circle { fill: none; stroke-width: 9; }
+.mock-ring .t { stroke: var(--border); } .mock-ring .f { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 263.9; stroke-dashoffset: 150; }
+.mock-ring b { font-family: var(--font-display); font-size: 1.9rem; font-weight: 500; line-height: 1; color: var(--fg); }
+.mock-ring small { font-size: .55rem; letter-spacing: .1em; color: var(--fg-3); }
+.mock-top-txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.mock-top-txt strong { font-family: var(--font-display); font-size: 1.2rem; font-weight: 500; color: var(--fg); }
+.mock-top-txt span { font-size: .8rem; color: var(--fg-2); line-height: 1.45; }
+.mock-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.mock-tags em { font-style: normal; font-size: .68rem; padding: 3px 9px; border-radius: 100px; background: var(--accent-bg); color: var(--accent); }
+.mock-notif { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 16px; background: linear-gradient(135deg, #5b3a8c, #a24a86); color: #fff; box-shadow: 0 10px 24px rgba(120,60,140,.3); animation: floatY 5s ease-in-out infinite; }
+.mock-notif-ic { width: 38px; height: 38px; flex: none; border-radius: 10px; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+.mock-notif strong { display: block; font-size: .78rem; opacity: .85; }
+.mock-notif span { font-size: .85rem; line-height: 1.4; }
+.mock-row { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px; }
+.mock-card { padding: 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.mock-card small { font-size: .68rem; color: var(--fg-3); text-transform: uppercase; letter-spacing: .06em; }
+.mock-moods { display: flex; gap: 5px; } .mock-moods i { flex: 1; height: 26px; border-radius: 8px; }
+.mock-streak { font-family: var(--font-display); font-size: 1.15rem; color: var(--fg); }
+.bloom-mini { font-size: 1.7rem; line-height: 1; }
+.mock-label { text-align: center; font-size: .7rem; color: var(--fg-3); padding: 0 0 12px; }
+
+/* richer phase + feature cards */
+.phase-card { background: linear-gradient(180deg, var(--surface) 0%, var(--phase-bg, var(--surface)) 220%); }
+.phase-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px -12px color-mix(in srgb, var(--phase-color) 55%, transparent); border-color: var(--phase-color); }
+.phase-icon { width: 52px; height: 52px; border-radius: 16px; transition: transform .35s cubic-bezier(.3,1.5,.5,1); }
+.phase-card:hover .phase-icon { transform: scale(1.12) rotate(-6deg); }
+.feature-card { position: relative; overflow: hidden; transition: transform .3s, box-shadow .3s, border-color .3s; }
+.feature-card::after { content: ''; position: absolute; inset: 0; background: radial-gradient(400px 160px at var(--mx, 50%) -20%, var(--plum-bg), transparent 70%); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.feature-card:hover { transform: translateY(-5px); border-color: var(--plum-soft); box-shadow: 0 18px 40px -14px rgba(123,94,167,.4); }
+.feature-card:hover::after { opacity: 1; }
+.feature-icon { width: 54px; height: 54px; background: linear-gradient(135deg, var(--plum-bg), var(--rose-bg)); border-radius: 16px; transition: transform .35s cubic-bezier(.3,1.5,.5,1); }
+.feature-card:hover .feature-icon { transform: scale(1.1) rotate(-5deg); }
+.feature-icon svg { width: 26px; height: 26px; }
+.cta-box .btn-primary { background: #fff; color: #5b3a8c; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; text-align: center; }
+  .hero-dark .hero-content { text-align: center; }
+  .hero-dark .hero-sub { margin-left: auto; margin-right: auto; }
+  .hero-dark .hero-actions, .hero-dark .hero-trust { justify-content: center; }
+  .hero-visual { max-width: 420px; order: -1; }
+  .hero-dark { padding-top: calc(env(safe-area-inset-top, 0px) + 90px); }
+  .hero-scroll { display: none; }
+  .show-grid, .preview-grid { grid-template-columns: 1fr; }
+  .show-stage { min-height: 380px; }
+  .preview-grid { gap: 36px; }
+  .mock { transform: none; }
+}
+@media (max-width: 520px) {
+  .hero-visual { max-width: 300px; margin-bottom: -10px; }
+  .hero-dark { padding-bottom: 60px; }
+  .hero-chip-a { top: 2%; left: 0; } .hero-chip-b { display: none; }
+  .show-day { font-size: 2.8rem; }
+  .mock-row { grid-template-columns: 1fr 1fr; } .mock-bloom { display: none; }
+  .mock-top { flex-direction: column; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hl { animation: none; opacity: 1; }
+  .petals, .hero-scroll svg, .hero-glow, .hero-chip, .mock-notif { animation: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .mock { transform: none; }
+}
+
+/* keep hover transitions snappy once revealed */
+.js .phase-card.reveal.in { transition: transform .25s, box-shadow .25s, border-color .25s, background .25s; transition-delay: 0s; }
+.js .feature-card.reveal.in { transition: transform .3s, box-shadow .3s, border-color .3s; transition-delay: 0s; }
+.js .priv-card.reveal.in, .js .partner-inner.reveal.in { transition-delay: 0s; }
+
 /* ============================================================ AUTH / DATA UI ADDITIONS */
 .auth-msg { font-size: 0.85rem; line-height: 1.5; border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 14px; }
 .auth-msg.err { background: var(--rose-bg); color: var(--rose); border: 1px solid var(--rose-soft); }
@@ -1539,6 +1715,40 @@ html { scroll-padding-top: 76px; }
 .footer-col a:hover { color: var(--accent); }
 .cal-day[role="button"]:focus-visible, .phase-bar:focus-visible, .checkin-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
+/* ============================================================ CARE: bloom, streak, reply, style chips */
+.care-card { display: flex; gap: 22px; align-items: center; margin-top: 20px; padding: 22px 24px; border-radius: var(--radius-xl); background: linear-gradient(135deg, var(--rose-bg), var(--plum-bg)); border: 1px solid var(--plum-soft); }
+.care-bloom { flex: none; color: var(--fg-3); }
+.care-info { min-width: 0; }
+.care-eyebrow { font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+.care-info h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 500; color: var(--fg); margin-bottom: 4px; }
+.care-info p { font-size: .9rem; color: var(--fg-2); line-height: 1.5; }
+.care-info .care-streak { margin-top: 8px; font-weight: 500; color: var(--fg); }
+.care-dots { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.cdot { width: 28px; height: 28px; border-radius: 50%; border: 1.5px dashed var(--border-2); display: inline-flex; align-items: center; justify-content: center; font-size: .65rem; color: var(--fg-3); background: transparent; }
+.cdot i { font-style: normal; }
+.cdot.on { background: linear-gradient(135deg, #e58ab0, #a98be6); border: 0; color: #fff; }
+.cdot.today { outline: 2px solid var(--accent); outline-offset: 2px; }
+.flower .petal-f { transform-origin: 50px 50px; }
+.flower .petal-f.on { filter: drop-shadow(0 1px 1.5px rgba(120, 50, 120, .25)); }
+.flower .petal-f.new { animation: petalGrow .9s cubic-bezier(.3,1.4,.5,1) both .25s; transform-box: fill-box; transform-origin: 50% 100%; }
+.flower.full { animation: flowerSpin 14s linear infinite; }
+@keyframes petalGrow { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes flowerSpin { to { transform: rotate(360deg); } }
+.care-dlg { text-align: center; max-width: 400px; }
+.care-flower { display: flex; justify-content: center; margin: 2px 0 6px; color: var(--fg-3); }
+.care-reply { font-size: .95rem; color: var(--fg-2); line-height: 1.6; margin: 6px 0 12px; }
+.care-tip { text-align: left; font-size: .88rem; line-height: 1.5; padding: 12px 14px; border-radius: var(--radius); background: var(--accent-bg); color: var(--fg); }
+.care-streak-line { margin-top: 12px; font-size: .85rem; font-weight: 500; color: var(--accent); }
+.style-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 10px; margin-top: 8px; }
+.style-chip { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 12px; border-radius: var(--radius); border: 1.5px solid var(--border); background: var(--bg-2); color: var(--fg); cursor: pointer; font: inherit; }
+.style-chip span { font-size: 1.3rem; } .style-chip b { font-size: .9rem; font-weight: 600; } .style-chip small { font-size: .74rem; color: var(--fg-3); }
+.style-chip:hover:not(:disabled) { border-color: var(--accent); }
+.style-chip[aria-checked="true"] { border-color: var(--accent); background: var(--accent-bg); box-shadow: 0 0 0 3px var(--accent-bg); }
+.style-chip:disabled { opacity: .5; cursor: not-allowed; }
+.rem-preview { margin-top: 12px; font-style: italic; }
+@media (max-width: 520px) { .care-card { flex-direction: column; text-align: center; } .care-dots { justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .flower.full, .flower .petal-f.new { animation: none; } }
+
 </style>
 
 <a id="top"></a>
@@ -1583,69 +1793,115 @@ html { scroll-padding-top: 76px; }
 <!-- ========================================== VIEW: LANDING ========================================== -->
 <div class="view active" id="view-landing">
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-bg">
+    <!-- HERO -->
+  <section class="hero hero-dark" id="top-hero">
+    <div class="hero-bg" aria-hidden="true">
       <div class="hero-orb hero-orb-1"></div>
       <div class="hero-orb hero-orb-2"></div>
       <div class="hero-orb hero-orb-3"></div>
+      <div class="petals" id="petals"></div>
     </div>
-    <div class="hero-content">
-      <div class="hero-eyebrow">
-        <span class="hero-eyebrow-dot"></span>
-        Your cycle, understood
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-dot"></span>
+          Your cycle, understood
+        </div>
+        <h1><span class="hl hl-1">Know your body.</span><br><em class="hl hl-2">Trust your cycle.</em></h1>
+        <p class="hero-sub hl hl-3">A warm, thoughtful space for cycle tracking, menstrual health education, and genuine self-understanding — built for everyone who menstruates.</p>
+        <div class="hero-actions hl hl-4">
+          <button class="btn btn-primary btn-lg" type="button" onclick="showView('signup')">Start tracking for free</button>
+          <button class="btn btn-outline btn-lg" type="button" onclick="openGuest()">Explore the app</button>
+        </div>
+        <div class="hero-trust hl hl-5">
+          <span class="hero-trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Private by design</span>
+          <span class="hero-trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>No data selling</span>
+          <span class="hero-trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Medically responsible</span>
+        </div>
       </div>
-      <h1>Know your body.<br><em>Trust your cycle.</em></h1>
-      <p class="hero-sub">A thoughtful platform for cycle tracking, menstrual health education, and genuine self-understanding — built for everyone who menstruates.</p>
-      <div class="hero-actions">
-        <button class="btn btn-primary btn-lg" onclick="showView('signup')">Start tracking for free</button>
-        <button class="btn btn-outline btn-lg" onclick="openGuest()">Explore the app</button>
+      <div class="hero-visual" aria-label="Interactive 3D illustration of the female reproductive system, slowly rotating through a typical cycle">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <canvas id="heroCanvas" class="hero-canvas" role="img" aria-label="3D model of the uterus and ovaries"></canvas>
+        <div class="hero-chip hero-chip-a" id="heroChip" aria-live="off"><span class="dot" id="heroChipDot"></span><span id="heroChipText">Day 1 · Menstrual phase</span></div>
+        <div class="hero-chip hero-chip-b">Illustrative model, not a prediction</div>
+        <div class="hero-fallback" id="heroFallback" hidden>🌸</div>
       </div>
-      <div class="hero-trust">
-        <span class="hero-trust-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          Private by design
-        </span>
-        <span class="hero-trust-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          No data selling
-        </span>
-        <span class="hero-trust-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          Medically responsible
-        </span>
+    </div>
+    <a class="hero-scroll" href="#journey-landing" onclick="goLanding('journey-landing');return false;" aria-label="Scroll to the 3D journey">
+      <span>Explore the journey</span>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+  </section>
+
+  <!-- 3D JOURNEY SHOWCASE -->
+  <section class="show-dark" id="journey-landing">
+    <div class="container gutter">
+      <div class="show-head reveal">
+        <div class="section-label">Interactive · no account needed</div>
+        <h2 class="section-title">See what’s happening inside your body.</h2>
+        <p class="section-sub">Drag the day slider to watch a typical 28-day cycle unfold: the uterine lining, the ovaries, and the hormones behind it all. Rotate the model, zoom, and tap an organ.</p>
+      </div>
+      <div class="show-grid reveal">
+        <div class="show-stage">
+          <canvas id="showCanvas" class="show-canvas" role="img" aria-label="Interactive 3D model of the uterus and ovaries"></canvas>
+          <div class="show-msg" id="showMsg" hidden></div>
+          <div class="show-hint" aria-hidden="true">Drag to rotate · scroll or pinch to zoom</div>
+        </div>
+        <div class="show-panel">
+          <div class="show-phase" id="showPhase"><span class="dot"></span><span id="showPhaseText">Menstrual phase · Days 1–5</span></div>
+          <div class="show-day" id="showDay">Day 1</div>
+          <h3 class="show-title" id="showTitle">Menstruation begins</h3>
+          <p class="show-text" id="showText"></p>
+          <div class="show-controls">
+            <button class="show-play" id="showPlay" type="button" onclick="showTogglePlay()" aria-label="Play the cycle animation">▶</button>
+            <input type="range" id="showSlider" min="1" max="28" step="0.1" value="1" aria-label="Cycle day, 1 to 28 (illustrative example)" oninput="showSetDay(parseFloat(this.value),true)">
+          </div>
+          <div class="show-checks" role="group" aria-label="Jump to a point in the cycle">
+            <button type="button" onclick="showSetDay(1,true)">Day 1</button>
+            <button type="button" onclick="showSetDay(7,true)">Day 7</button>
+            <button type="button" onclick="showSetDay(14,true)">Day 14</button>
+            <button type="button" onclick="showSetDay(21,true)">Day 21</button>
+          </div>
+          <p class="show-fine">An educational example. Real cycles vary in length, and day 14 isn’t everyone’s ovulation day. This is not a prediction or medical advice.</p>
+          <div class="show-cta">
+            <button class="btn btn-primary" type="button" onclick="openJourney()">Open the full 3D journey →</button>
+            <button class="btn show-ghost" type="button" onclick="showView('signup')">Track my own cycle</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
+
+
   <!-- PHASE OVERVIEW -->
   <section class="cycle-preview-section" id="how-it-works">
     <div class="container gutter">
-      <div style="text-align:center;max-width:560px;margin:0 auto 48px">
+      <div class="reveal" style="text-align:center;max-width:560px;margin:0 auto 48px">
         <div class="section-label">The cycle explained</div>
         <h2 class="section-title">Four phases, one body — understood.</h2>
         <p class="section-sub">Your menstrual cycle is more than a period. CycleWise helps you understand what's happening at every stage, without oversimplifying or overpromising.</p>
       </div>
       <div class="phases-grid" id="landingPhases">
-        <div class="phase-card" style="--phase-color:var(--rose);--phase-bg:var(--rose-bg)" onclick="selectPhaseCard(this)">
+        <div class="phase-card reveal" style="--phase-color:var(--rose);--phase-bg:var(--rose-bg)" onclick="selectPhaseCard(this)">
           <div class="phase-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="var(--rose)" opacity=".8"><circle cx="12" cy="12" r="10"/></svg></div>
           <div class="phase-day">Days 1–5 (varies)</div>
           <div class="phase-name">Menstrual</div>
           <p class="phase-desc">The cycle begins. The uterine lining sheds, estrogen and progesterone are low. Some people experience cramps, fatigue, or changes in mood — others feel very little.</p>
         </div>
-        <div class="phase-card" style="--phase-color:var(--terra);--phase-bg:var(--terra-bg)" onclick="selectPhaseCard(this)">
+        <div class="phase-card reveal" style="--phase-color:var(--terra);--phase-bg:var(--terra-bg)" onclick="selectPhaseCard(this)">
           <div class="phase-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--terra)" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
           <div class="phase-day">Days 1–13 (overlaps)</div>
           <div class="phase-name">Follicular</div>
           <p class="phase-desc">Begins day one and continues after bleeding ends. FSH stimulates follicle development, estrogen rises, and the uterine lining rebuilds. Many people notice a gradual shift in energy.</p>
         </div>
-        <div class="phase-card" style="--phase-color:var(--sage);--phase-bg:var(--sage-bg)" onclick="selectPhaseCard(this)">
+        <div class="phase-card reveal" style="--phase-color:var(--sage);--phase-bg:var(--sage-bg)" onclick="selectPhaseCard(this)">
           <div class="phase-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
           <div class="phase-day">Around days 13–15 (varies widely)</div>
           <div class="phase-name">Ovulation</div>
           <p class="phase-desc">An LH surge triggers egg release. Timing differs between individuals and cycles. CycleWise never claims to confirm ovulation from calendar data alone.</p>
         </div>
-        <div class="phase-card" style="--phase-color:var(--lavender);--phase-bg:var(--lav-bg)" onclick="selectPhaseCard(this)">
+        <div class="phase-card reveal" style="--phase-color:var(--lavender);--phase-bg:var(--lav-bg)" onclick="selectPhaseCard(this)">
           <div class="phase-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--lavender)" stroke-width="2"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></div>
           <div class="phase-day">After ovulation until next period</div>
           <div class="phase-name">Luteal</div>
@@ -1655,51 +1911,88 @@ html { scroll-padding-top: 76px; }
     </div>
   </section>
 
+    <!-- APP PREVIEW -->
+  <section class="preview-section" id="preview-landing">
+    <div class="container gutter">
+      <div class="preview-grid">
+        <div class="reveal">
+          <div class="section-label">See it in action</div>
+          <h2 class="section-title">A calm place to check in with yourself.</h2>
+          <p class="section-sub" style="margin-bottom:22px">Your cycle day, phase and next period at a glance. A one-minute daily check-in. And kind little reminders that feel like a friend, not a chore.</p>
+          <ul class="tick-list">
+            <li><span>🌸</span>A little flower that blooms as you check in</li>
+            <li><span>💬</span>A warm reply after every check-in</li>
+            <li><span>🔔</span>Reminders in a tone you choose: sweet, funny, calm or motivating</li>
+            <li><span>🤍</span>Gentle streaks that pause, never punish</li>
+          </ul>
+          <button class="btn btn-primary" type="button" onclick="openGuest()" style="margin-top:8px">Try the app</button>
+        </div>
+        <div class="mock reveal" aria-hidden="true">
+          <div class="mock-bar"><i></i><i></i><i></i><span>CycleWise</span></div>
+          <div class="mock-body">
+            <div class="mock-top">
+              <div class="mock-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" class="t"/><circle cx="50" cy="50" r="42" class="f"/></svg><b>12</b><small>CYCLE DAY</small></div>
+              <div class="mock-top-txt"><strong>Follicular phase</strong><span>Energy is often building. Next period ~ in 16 days (est.)</span><div class="mock-tags"><em>Sample data</em><em>Building a pattern</em></div></div>
+            </div>
+            <div class="mock-notif"><div class="mock-notif-ic">🌸</div><div><strong>CycleWise</strong><span>Hey Sara, how are you feeling today? I’m listening 💜</span></div></div>
+            <div class="mock-row">
+              <div class="mock-card"><small>This week</small><div class="mock-moods"><i style="background:#E58A93"></i><i style="background:#E7A878"></i><i style="background:#9AD0A5"></i><i style="background:#9AD0A5"></i><i style="background:#B7A6DE"></i><i style="background:#ddd"></i><i style="background:#ddd"></i></div></div>
+              <div class="mock-card"><small>Check-in streak</small><div class="mock-streak">5 days 🔥</div></div>
+              <div class="mock-card mock-bloom"><small>Your bloom</small><div class="bloom-mini">🌷</div></div>
+            </div>
+          </div>
+          <div class="mock-label">Illustration with sample data</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
   <!-- FEATURES -->
   <section class="features-section">
     <div class="container gutter">
-      <div style="max-width:520px">
+      <div class="reveal" style="max-width:520px">
         <div class="section-label">What CycleWise offers</div>
         <h2 class="section-title">More than a calendar. A genuine companion.</h2>
         <p class="section-sub">Every feature is built with your privacy, your individuality, and your wellbeing in mind.</p>
       </div>
       <div class="features-grid">
-        <div class="feature-card">
+        <div class="feature-card reveal">
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           </div>
           <h3>Honest predictions</h3>
           <p>Period predictions based on your own history — not a fixed 28-day assumption. Always labeled as estimates, with confidence shown clearly.</p>
         </div>
-        <div class="feature-card">
+        <div class="feature-card reveal">
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           </div>
           <h3>Daily check-ins</h3>
           <p>Log moods, symptoms, energy and flow in under a minute. No pressure, no required fields — only what helps you understand your patterns.</p>
         </div>
-        <div class="feature-card">
+        <div class="feature-card reveal">
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
           </div>
           <h3>Hormone education</h3>
           <p>Learn what estrogen, progesterone, FSH and LH actually do — without oversimplification or anxiety-inducing language.</p>
         </div>
-        <div class="feature-card">
+        <div class="feature-card reveal">
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
           </div>
           <h3>Personal insights</h3>
           <p>Spot your own patterns across cycles. Insights only come from your logged data — never fabricated or assumed from general population patterns.</p>
         </div>
-        <div class="feature-card">
+        <div class="feature-card reveal">
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
           <h3>Partner education</h3>
           <p>A dedicated, respectful education space for partners who want to understand and support — without accessing your private data.</p>
         </div>
-        <div class="feature-card">
+        <div class="feature-card reveal">
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
@@ -1713,7 +2006,7 @@ html { scroll-padding-top: 76px; }
   <!-- PARTNER SECTION -->
   <section class="partner-section" id="partner-landing">
     <div class="container gutter">
-      <div class="partner-inner">
+      <div class="partner-inner reveal">
         <div>
           <div class="section-label">For partners & supporters</div>
           <h2 class="section-title">Understand without assumptions.</h2>
@@ -1750,10 +2043,10 @@ html { scroll-padding-top: 76px; }
         <p class="section-sub">Health information is personal. CycleWise is built so that you stay in control of yours.</p>
       </div>
       <div class="priv-grid">
-        <div class="priv-card"><h3>Only you can see it</h3><p>What you log is stored in your account and protected so that only you can read it.</p></div>
-        <div class="priv-card"><h3>Never sold</h3><p>Your data isn’t sold, and CycleWise doesn’t use advertising trackers.</p></div>
-        <div class="priv-card"><h3>Sharing is opt-in</h3><p>Partner sharing is off by default and needs your explicit consent.</p></div>
-        <div class="priv-card"><h3>Export or delete anytime</h3><p>Download everything you’ve logged, or permanently delete your account, from Settings.</p></div>
+        <div class="priv-card reveal"><h3>Only you can see it</h3><p>What you log is stored in your account and protected so that only you can read it.</p></div>
+        <div class="priv-card reveal"><h3>Never sold</h3><p>Your data isn’t sold, and CycleWise doesn’t use advertising trackers.</p></div>
+        <div class="priv-card reveal"><h3>Sharing is opt-in</h3><p>Partner sharing is off by default and needs your explicit consent.</p></div>
+        <div class="priv-card reveal"><h3>Export or delete anytime</h3><p>Download everything you’ve logged, or permanently delete your account, from Settings.</p></div>
       </div>
       <button class="btn btn-outline" type="button" onclick="openInfo('privacy')">Read the privacy summary</button>
     </div>
@@ -1762,7 +2055,7 @@ html { scroll-padding-top: 76px; }
   <!-- CTA -->
   <section class="cta-section">
     <div class="container gutter">
-      <div class="cta-box">
+      <div class="cta-box reveal">
         <h2>Your cycle is your own.<br>Start understanding it.</h2>
         <p>Free to use. Private by default. No tracking of your health data for advertising.</p>
         <button class="btn btn-white btn-lg" onclick="showView('signup')">Create your account</button>
@@ -2267,6 +2560,18 @@ html { scroll-padding-top: 76px; }
           <div class="btn-checkin" id="checkinCardBtn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
             <span> Check in now</span>
+          </div>
+        </div>
+
+        <!-- Bloom + gentle streak -->
+        <div class="care-card" id="careCard">
+          <div class="care-bloom" id="careBloom" aria-hidden="false"></div>
+          <div class="care-info">
+            <div class="care-eyebrow">Your bloom</div>
+            <h3 id="careTitle">Your little flower is waiting</h3>
+            <p id="careSub"></p>
+            <p class="care-streak" id="careStreak"></p>
+            <div class="care-dots" id="careDots" aria-label="Last 7 days of check-ins"></div>
           </div>
         </div>
 
@@ -2835,7 +3140,10 @@ html { scroll-padding-top: 76px; }
               <label class="form-label" for="remTime">Reminder time</label>
               <input class="form-input" id="remTime" type="time" value="20:00" onchange="saveReminderTime()">
             </div>
-            <p class="set-note" id="remStatus" role="status"></p>
+            <div class="form-label" style="margin-top:18px" id="remStyleLabel">Reminder style</div>
+            <div class="style-chips" id="remStyles" role="radiogroup" aria-labelledby="remStyleLabel"></div>
+            <p class="set-note rem-preview" id="remPreview" aria-live="polite"></p>
+            <p class="set-note" id="remStatus" role="status" style="margin-top:14px"></p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
               <button class="btn btn-outline" type="button" id="remPermBtn" onclick="enableDeviceNotifs()" hidden>Allow device notifications</button>
               <button class="btn btn-outline" type="button" id="remTest" onclick="testReminder()">Send a test reminder</button>
@@ -3047,6 +3355,18 @@ html { scroll-padding-top: 76px; }
       <button class="btn btn-ghost" type="button" onclick="closePeriodDialog()">Cancel</button>
       <button class="btn btn-primary" type="button" id="pdSave" onclick="savePeriod()">Save</button>
     </div>
+  </div>
+</div>
+
+<!-- Check-in reply (kind message, flower, streak) -->
+<div class="dlg-back" id="careDlg" hidden onclick="if(event.target===this)closeCare()">
+  <div class="dlg care-dlg" role="dialog" aria-modal="true" aria-labelledby="careDlgTitle">
+    <div class="care-flower" id="careDlgFlower"></div>
+    <h3 id="careDlgTitle"></h3>
+    <p class="care-reply" id="careDlgText"></p>
+    <div class="care-tip" id="careDlgTip"></div>
+    <p class="care-streak-line" id="careDlgStreak"></p>
+    <div class="dlg-actions" style="justify-content:center"><button class="btn btn-primary" type="button" id="careDlgClose" onclick="closeCare()">Thanks 💜</button></div>
   </div>
 </div>
 
@@ -3275,7 +3595,7 @@ function cwBlankSettings() {
   return {
     typical_period_days: null, typical_cycle_days: null, regularity: null, context: null,
     partner_sharing: false, discreet_notifications: true, onboarding_complete: false,
-    reminder_enabled: false, reminder_time: '20:00'
+    reminder_enabled: false, reminder_time: '20:00', reminder_style: 'sweet'
   };
 }
 
@@ -4904,6 +5224,333 @@ function jdSync() {
 }
 
 ;
+// ============================================================ LANDING PAGE (hero model, showcase, reveal, petals)
+var LD = { hero: null, show: null, heroVis: false, showVis: false, heroDay: 1, heroTimer: 0, showDay: 1, playing: false, playTimer: 0, started: false };
+function ldReduced() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+function ldEl(id) { return document.getElementById(id); }
+
+function ldPetals() {
+  var box = ldEl('petals'); if (!box || ldReduced() || box.children.length) return;
+  var n = window.innerWidth < 600 ? 8 : 16;
+  for (var i = 0; i < n; i++) {
+    var p = document.createElement('i'); p.className = 'petal';
+    p.style.left = (Math.random() * 100) + '%';
+    p.style.setProperty('--s', (8 + Math.random() * 12).toFixed(1) + 'px');
+    p.style.setProperty('--d', (11 + Math.random() * 12).toFixed(1) + 's');
+    p.style.setProperty('--delay', (-Math.random() * 20).toFixed(1) + 's');
+    p.style.setProperty('--x', ((Math.random() - 0.5) * 240).toFixed(0) + 'px');
+    box.appendChild(p);
+  }
+}
+
+function ldReveal() {
+  var els = document.querySelectorAll('#view-landing .reveal');
+  els.forEach(function (el, i) { el.style.setProperty('--i', String(i % 4)); });
+  if (!('IntersectionObserver' in window) || ldReduced()) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  els.forEach(function (e) { io.observe(e); });
+  // safety net: never leave content hidden
+  setTimeout(function () { els.forEach(function (e) { if (!e.classList.contains('in') && e.getBoundingClientRect().top < window.innerHeight * 1.2) e.classList.add('in'); }); }, 2500);
+}
+
+function ldCardGlow() {
+  document.querySelectorAll('.feature-card').forEach(function (c) {
+    c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); });
+  });
+}
+
+function ldHeroSync() {
+  var s = LD.hero; if (!s) return;
+  clearInterval(LD.heroTimer); LD.heroTimer = 0;
+  if (!(LD.heroVis && !document.hidden)) { s.stop(); return; }
+  s.setReduced(ldReduced());
+  if (ldReduced()) { s.setDay(9); ldHeroChip(9); }
+  else {
+    s.setDay(LD.heroDay);
+    LD.heroTimer = setInterval(function () {
+      LD.heroDay += 0.08; if (LD.heroDay >= 28.99) LD.heroDay = 1;
+      s.setDay(LD.heroDay); ldHeroChip(LD.heroDay);
+    }, 90);
+  }
+  s.start();
+}
+function ldHeroChip(day) {
+  var k = CWJ.phaseOf(day), P = CWJ.PHASES[k], d = Math.floor(day);
+  var key = d + k; if (LD._chip === key) return; LD._chip = key;
+  ldEl('heroChipText').textContent = 'Day ' + d + ' · ' + P.short + (k === 'ovulation' ? ' (example)' : '');
+  ldEl('heroChipDot').style.background = P.color;
+}
+
+function ldShowSync() {
+  var s = LD.show; if (!s) return;
+  if (!(LD.showVis && !document.hidden)) { s.stop(); return; }
+  s.setReduced(ldReduced()); s.setDay(LD.showDay); s.start();
+}
+function showSetDay(d, fromUser) {
+  if (fromUser && LD.playing) showTogglePlay();
+  d = Math.max(1, Math.min(28.99, d));
+  LD.showDay = d;
+  var sl = ldEl('showSlider'); if (sl && Math.abs(parseFloat(sl.value) - d) > 0.001) sl.value = String(Math.min(28, d));
+  var k = CWJ.phaseOf(d), P = CWJ.PHASES[k], st = CWJ.stageOf(d);
+  ldEl('showDay').textContent = 'Day ' + Math.floor(d);
+  ldEl('showPhaseText').textContent = P.name + ' · ' + P.range;
+  ldEl('showPhase').querySelector('.dot').style.background = P.color;
+  ldEl('showTitle').textContent = st.title;
+  var sentences = st.happening.match(/[^.]*\.(?:\s|$)/g) || [st.happening];
+  ldEl('showText').textContent = sentences.slice(0, 2).join(' ');
+  if (LD.show) LD.show.setDay(d);
+}
+function showTogglePlay() {
+  var b = ldEl('showPlay');
+  if (LD.playing) { LD.playing = false; clearInterval(LD.playTimer); b.textContent = '▶'; b.setAttribute('aria-label', 'Play the cycle animation'); return; }
+  LD.playing = true; b.textContent = '❚❚'; b.setAttribute('aria-label', 'Pause the cycle animation');
+  if (LD.showDay >= 28) LD.showDay = 1;
+  LD.playTimer = setInterval(function () {
+    var n = LD.showDay + (ldReduced() ? 0.5 : 0.1);
+    if (n >= 28.9) { showSetDay(28, false); showTogglePlay(); return; }
+    showSetDay(n, false);
+  }, 100);
+}
+
+function ldStartScenes() {
+  if (LD.started) return; LD.started = true;
+  var hv = ldEl('heroCanvas'), sv = ldEl('showCanvas');
+  if (!hv || !sv) return;
+  function fail(msg) {
+    ldEl('heroFallback').hidden = false; hv.hidden = true;
+    var m = ldEl('showMsg'); m.hidden = false; m.textContent = msg;
+  }
+  if (!CWJ.webglOK()) { fail('3D isn’t available on this device. Open the full journey for the text guide.'); return; }
+  CWJ.loadThree().then(function () {
+    try {
+      LD.hero = CWJ.createScene(hv, { interactive: false, reduced: ldReduced() });
+      LD.hero.setSway(true);
+      LD.show = CWJ.createScene(sv, { interactive: true, reduced: ldReduced() });
+    } catch (e) { console.error(e); fail('The 3D view could not start on this device.'); return; }
+    var mk = function (el, key) {
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { LD[key] = es[0].isIntersecting; key === 'heroVis' ? ldHeroSync() : ldShowSync(); }, { threshold: 0.1 }).observe(el);
+      else { LD[key] = true; }
+    };
+    mk(ldEl('top-hero'), 'heroVis'); mk(ldEl('journey-landing'), 'showVis');
+    ldHeroSync(); ldShowSync(); showSetDay(LD.showDay, false);
+    document.addEventListener('visibilitychange', function () { ldHeroSync(); ldShowSync(); });
+  }).catch(function (e) { console.error(e); fail('The 3D view could not load. Open the full journey for the text guide.'); });
+}
+
+function initLanding() {
+  ldPetals(); ldReveal(); ldCardGlow();
+  showSetDay(1, false);
+  ldStartScenes();
+}
+
+;
+// ============================================================ CARE: reminder tones, gentle streak, bloom flower, kind replies
+var CARE_STYLES = {
+  sweet:      { name: 'Sweet',      emoji: '🌸', blurb: 'Soft and affectionate' },
+  funny:      { name: 'Funny',      emoji: '😄', blurb: 'A little playful' },
+  calm:       { name: 'Calm',       emoji: '🍃', blurb: 'Quiet and gentle' },
+  motivating: { name: 'Motivating', emoji: '💪', blurb: 'Encouraging and upbeat' }
+};
+// Generic lines only: they are safe to show on a lock screen (nothing about periods or cycles).
+var CARE_DAILY = {
+  sweet: [
+    'Hey {n} 🌸 how are you feeling today? Tell me, I’m listening.',
+    'You take care of everyone else. Take 30 seconds for yourself, {n}? 💜',
+    'Thinking of you, {n}. How’s your day been so far? 🤍',
+    'A tiny check-in, just for you. I’m here whenever you’re ready 🌷',
+    'Hi {n} ✨ your little flower is waiting for today’s petal.'
+  ],
+  funny: [
+    '{n}, your check-in is lonely and has started talking to itself 😅',
+    'Plot twist: today’s check-in takes 30 seconds. Zero homework. 📝✨',
+    'Hey {n}, the app misses you. It won’t say it. It’ll just stare. 👀',
+    'Breaking news: you deserve a check-in and a snack. In either order 🍫',
+    'Psst {n}, your flower says it’s feeling a bit thirsty 🌱💧'
+  ],
+  calm: [
+    'A quiet moment for you, {n}. How are you today? 🍃',
+    'Whenever you’re ready: a gentle check-in, nothing more.',
+    'Take a breath, {n}. Then tell me how you’re feeling 🤍',
+    'No rush. Your check-in is here when you want it.',
+    'A soft reminder to notice how you feel today 🌿'
+  ],
+  motivating: [
+    'You showed up before, {n}. Let’s keep it going: today’s check-in? 💪',
+    'One minute of self-care beats zero. Check in, {n}! ✨',
+    'Small habits grow big things, {n}. Add today’s petal 🌷',
+    'You’ve got this, {n}. Quick check-in, big win 🏆',
+    'Future you will love today’s notes. Let’s log them, {n} 🌟'
+  ]
+};
+var CARE_STREAK = {
+  sweet: '{n}, you’ve checked in {c} days in a row. Proud of you 💜',
+  funny: '{c} days in a row, {n}! Look at you being consistent 😎🔥',
+  calm: '{c} days of showing up for yourself. That’s lovely 🍃',
+  motivating: '{c}-day run, {n}! Keep the momentum going 🔥'
+};
+var CARE_BACK = {
+  sweet: 'No pressure today, {n}. Whenever you’re ready, I’m here 🤍',
+  funny: 'Welcome back whenever you like, {n}. No judgement, just snacks 🍪',
+  calm: 'No rush, {n}. Your check-in is waiting, gently.',
+  motivating: 'A fresh start is always available, {n}. One tap and you’re back 💫'
+};
+// Shown only when "Discreet notifications" is turned OFF (the person chose more specific reminders).
+var CARE_PHASE = {
+  menstrual:  'Be extra kind to yourself today, {n}. How are you feeling? 🤍',
+  follicular: 'Many people feel energy building around now, {n}. How’s your mood today? ✨',
+  ovulation:  'Mid-cycle days can feel different for everyone, {n}. How are you today? 🌼',
+  luteal:     'Winding-down days can feel heavier for some people, {n}. Check in with yourself? 🍵'
+};
+
+function careName() { return (CW.mode === 'guest' || !CW.mode) ? '' : firstName(); }
+function careFill(t, vars) {
+  vars = vars || {}; var n = careName();
+  t = t.replace('{c}', String(vars.c == null ? '' : vars.c));
+  if (n) return t.replace('{n}', n);
+  return t.replace(', {n}', '').replace(' {n}', '').replace('{n}, ', '').replace('{n}', '');
+}
+function careStyle() { var s = CW.settings && CW.settings.reminder_style; return CARE_STYLES[s] ? s : 'sweet'; }
+function careDayIndex() { return Math.floor(cwToday().getTime() / 86400000); }
+
+// ---- streak: a single missed day never breaks it
+function cwStreak() {
+  var dates = Object.keys(CW.logs || {}).sort();
+  var out = { total: dates.length, current: 0, best: 0, alive: false, loggedToday: false, lastGap: null };
+  if (!dates.length) return out;
+  var today = cwFmt(cwToday());
+  out.loggedToday = dates.indexOf(today) !== -1;
+  var run = 1, best = 1, runs = [];
+  for (var i = 1; i < dates.length; i++) {
+    var gap = cwDiff(cwParse(dates[i - 1]), cwParse(dates[i]));
+    if (gap <= 2) run++; else { runs.push(run); run = 1; }
+    if (run > best) best = run;
+  }
+  runs.push(run);
+  out.best = Math.max(best, 1);
+  var sinceLast = cwDiff(cwParse(dates[dates.length - 1]), cwToday());
+  out.lastGap = sinceLast;
+  out.alive = sinceLast <= 2;
+  out.current = out.alive ? run : 0;
+  return out;
+}
+// petals = distinct check-in days in the last 7 days (today included)
+function careBloomCount() {
+  var n = 0, t = cwToday();
+  for (var i = 0; i < 7; i++) { if (CW.logs[cwFmt(cwAddDays(t, -i))]) n++; }
+  return n;
+}
+function careWeekDots() {
+  var t = cwToday(), out = [];
+  for (var i = 6; i >= 0; i--) { var d = cwAddDays(t, -i); var l = CW.logs[cwFmt(d)]; out.push({ date: d, logged: !!l, today: i === 0 }); }
+  return out;
+}
+
+// ---- reminder text (same message for the banner, the system notification and the test button)
+function careReminder(offset) {
+  var st = careStyle(), s = cwStreak(), idx = careDayIndex() + (offset || 0);
+  var discreet = !CW.settings || CW.settings.discreet_notifications !== false;
+  var body;
+  if (s.total > 0 && s.lastGap >= 3 && idx % 2 === 0) body = CARE_BACK[st];
+  else if (s.alive && s.current >= 3 && idx % 2 === 0) body = CARE_STREAK[st];
+  else if (!discreet && idx % 2 === 1) {
+    var c = cwCompute(), key = null;
+    if (c && !c.stale) { try { key = cwPhaseFor(c.day, c.cycleLength, c.periodLength).key; } catch (e) { key = null; } }
+    body = (key && CARE_PHASE[key]) ? CARE_PHASE[key] : CARE_DAILY[st][idx % CARE_DAILY[st].length];
+  } else body = CARE_DAILY[st][((idx % 5) + 5) % 5];
+  return { title: 'CycleWise ' + CARE_STYLES[st].emoji, body: careFill(body, { c: s.current }) };
+}
+
+// ---- bloom flower (SVG, 7 petals)
+function careFlowerSVG(n, opts) {
+  opts = opts || {};
+  var size = opts.size || 120, h = '';
+  var cols = ['#F2A0B8', '#E58AB0', '#D77BBE', '#C58BD6', '#AE95E6', '#9AA2EE', '#E9B0C9'];
+  h += '<svg class="flower' + (n >= 7 ? ' full' : '') + '" width="' + size + '" height="' + size + '" viewBox="0 0 100 100" role="img" aria-label="' + n + ' of 7 petals grown">';
+  h += '<defs><radialGradient id="fc' + (opts.uid || 'a') + '"><stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#F0B84A"/></radialGradient></defs>';
+  for (var i = 0; i < 7; i++) {
+    var on = i < n, isNew = opts.animate && i === n - 1;
+    h += '<g transform="rotate(' + (i * 360 / 7) + ' 50 50)"><ellipse class="petal-f' + (on ? ' on' : '') + (isNew ? ' new' : '') + '" cx="50" cy="27" rx="10.5" ry="19"' +
+      (on ? ' fill="' + cols[i] + '"' : ' fill="none" stroke="currentColor" stroke-opacity=".28" stroke-dasharray="2.5 3" stroke-width="1.4"') + '/></g>';
+  }
+  h += '<circle cx="50" cy="50" r="' + (n > 0 ? 9 : 6) + '" fill="url(#fc' + (opts.uid || 'a') + ')"/></svg>';
+  return h;
+}
+
+// ---- dashboard card
+function renderCare() {
+  var box = $id('careCard'); if (!box) return;
+  var n = careBloomCount(), s = cwStreak();
+  $id('careBloom').innerHTML = careFlowerSVG(n, { size: 104, uid: 'd' });
+  var title, sub;
+  if (n >= 7) { title = 'Full bloom! 🌸'; sub = 'You checked in all 7 days. Be proud of that, ' + (careName() || 'you') + '.'; }
+  else if (n === 0) { title = 'Your little flower is waiting'; sub = 'Each check-in grows a petal. Plant the first one today 🌱'; }
+  else { title = n + ' of 7 petals'; sub = (7 - n) + ' more check-in' + (7 - n === 1 ? '' : 's') + ' this week and it’s in full bloom.'; }
+  $id('careTitle').textContent = title; $id('careSub').textContent = sub;
+  var line;
+  if (!s.total) line = 'Missing a day never breaks your streak. It simply waits for you.';
+  else if (s.alive && s.current >= 2) line = '🔥 ' + s.current + ' days of showing up for yourself' + (s.best > s.current ? ' · best run ' + s.best : '');
+  else if (s.alive) line = '💜 Great start. Come back tomorrow to keep it growing.';
+  else line = '🤍 Welcome back. ' + s.total + ' check-ins so far' + (s.best > 1 ? ' · best run ' + s.best + ' days' : '') + '. Pick up whenever you like.';
+  $id('careStreak').textContent = line;
+  $id('careDots').innerHTML = careWeekDots().map(function (d) {
+    var lab = d.date.toLocaleDateString('en-GB', { weekday: 'short' });
+    return '<span class="cdot' + (d.logged ? ' on' : '') + (d.today ? ' today' : '') + '" title="' + lab + (d.logged ? ': checked in' : '') + '"><i>' + lab.charAt(0) + '</i></span>';
+  }).join('');
+}
+
+// ---- kind reply after a check-in
+function careReply(log) {
+  var moods = log.moods || [], syms = log.symptoms || [], e = log.energy || 0, nm = careName();
+  var has = function (a) { return moods.some(function (m) { return a.indexOf(m) !== -1; }); };
+  var r;
+  if (has(['Sad', 'Anxious', 'Stressed', 'Irritable', 'Sensitive'])) {
+    r = { t: 'Thank you for telling me 💜', x: 'Whatever you’re feeling is allowed to be here. You don’t have to fix it today. You showed up for yourself, and that matters.', tipE: '🫖', tip: 'Tonight: something warm to drink, a slower pace, and one thing off your to-do list.' };
+  } else if (e && e <= 2 || syms.indexOf('Fatigue') !== -1) {
+    r = { t: 'That’s okay. Tonight, rest 🌙', x: 'Low-energy days are real days too. Your body is allowed to slow down.', tipE: '🍵', tip: 'A cosy idea: an early night, a warm drink and a no-guilt evening.' };
+  } else if (syms.indexOf('Cramps') !== -1 || syms.indexOf('Headache') !== -1 || syms.indexOf('Back pain') !== -1) {
+    r = { t: 'Sorry you’re hurting 🤍', x: 'Thank you for logging it. Be gentle with yourself today. If pain is severe, unusual or getting in the way of life, a healthcare professional can help.', tipE: '🔥', tip: 'Many people find a warm heat pack and light stretching soothing.' };
+  } else if (has(['Happy', 'Calm', 'Motivated'])) {
+    r = { t: 'Love that for you ✨', x: 'Good days deserve to be noticed. Enjoy it, and thank you for sharing it with me.', tipE: '🎶', tip: 'Tip: put on a song you love and let the good mood stretch a little longer.' };
+  } else {
+    r = { t: 'Logged with care 🌷', x: 'Thank you for checking in' + (nm ? ', ' + nm : '') + '. Every entry helps you understand yourself a little better.', tipE: '💧', tip: 'A small thing for later: a glass of water and a few deep breaths.' };
+  }
+  return r;
+}
+var careState = { saved: null };
+function showCareDialog(log) {
+  var r = careReply(log), n = careBloomCount(), s = cwStreak();
+  $id('careDlgFlower').innerHTML = careFlowerSVG(n, { size: 132, animate: true, uid: 'r' });
+  $id('careDlgTitle').textContent = r.t; $id('careDlgText').textContent = r.x;
+  $id('careDlgTip').textContent = r.tipE + ' ' + r.tip;
+  var line = n >= 7 ? 'Your flower is in full bloom 🌸' : n + ' of 7 petals this week' + (s.current >= 2 ? ' · 🔥 ' + s.current + ' days in a row' : '');
+  $id('careDlgStreak').textContent = line;
+  $id('careDlg').hidden = false; $id('careDlgClose').focus();
+}
+function closeCare() {
+  var d = $id('careDlg'); if (!d || d.hidden) return;
+  d.hidden = true; showPanel('dashboard');
+}
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $id('careDlg') && !$id('careDlg').hidden) closeCare(); });
+
+// ---- reminder style picker (Settings)
+function renderStylePicker() {
+  var box = $id('remStyles'); if (!box) return;
+  var cur = careStyle(), ok = remAvailable();
+  box.innerHTML = Object.keys(CARE_STYLES).map(function (k) {
+    var v = CARE_STYLES[k];
+    return '<button type="button" class="style-chip" role="radio" aria-checked="' + (k === cur) + '" data-style="' + k + '"' + (ok ? '' : ' disabled') + ' onclick="setReminderStyle(\'' + k + '\')"><span>' + v.emoji + '</span><b>' + v.name + '</b><small>' + v.blurb + '</small></button>';
+  }).join('');
+  $id('remPreview').textContent = 'Preview: “' + careFill(CARE_DAILY[cur][careDayIndex() % 5], { c: 0 }) + '”';
+}
+async function setReminderStyle(k) {
+  if (!CARE_STYLES[k]) return;
+  try { await CW.adapter.saveSettings({ reminder_style: k }); renderStylePicker(); showToast(CARE_STYLES[k].name + ' reminders selected'); }
+  catch (e) { showToast('Could not save: ' + e.message); }
+}
+
+;
 // ============================================================ APP (UI + wiring)
 var state = {
   currentView: 'landing',
@@ -5266,6 +5913,7 @@ function renderDashboard() {
   $id('checkinCardBtn').querySelector('span').textContent = logged ? ' Update today’s log' : ' Check in now';
   var badge = document.querySelector('#nav-checkin .badge');
   if (badge) badge.hidden = logged;
+  renderCare();
   remPromptUpdate();
   renderReminderBanner();
   if (typeof jdRefresh === 'function') jdRefresh();
@@ -5483,9 +6131,8 @@ async function saveCheckin() {
   var btn = $id('ci-save'); setBusy(btn, true, 'Saving…');
   try {
     await CW.adapter.saveLog(cwFmt(cwToday()), { moods: moods, symptoms: syms, energy: energy, flow: flow, notes: notes || null });
-    showToast('Today’s log saved');
     renderDashboard(); renderInsights();
-    setTimeout(function () { showPanel('dashboard'); }, 700);
+    showCareDialog({ moods: moods, symptoms: syms, energy: energy, flow: flow });
   } catch (e) { console.error(e); showToast('Could not save: ' + e.message); }
   setBusy(btn, false);
 }
@@ -5682,16 +6329,7 @@ function remDue() {
   var n = new Date(), t = remTimeParts();
   return n.getHours() * 60 + n.getMinutes() >= t.h * 60 + t.m;
 }
-function remMessage() {
-  if (!CW.settings || CW.settings.discreet_notifications !== false) {
-    return { title: 'CycleWise', body: 'Your daily check-in is ready. It only takes a minute.' };
-  }
-  var c = cwCompute(), inPeriod = c && !c.stale && c.day <= c.periodLength;
-  return {
-    title: 'CycleWise check-in',
-    body: inPeriod ? 'You haven’t filled in today’s check-in yet. How’s your period going today?' : 'You haven’t filled in today’s check-in yet. How are you feeling today?'
-  };
-}
+function remMessage(offset) { return careReminder(offset); }
 function remAskPermission() {
   if (!remSupported()) return Promise.resolve('unsupported');
   if (Notification.permission !== 'default') return Promise.resolve(Notification.permission);
@@ -5772,13 +6410,15 @@ async function enableDeviceNotifs() {
   showToast(p === 'granted' ? 'Device notifications enabled' : 'Notifications are blocked in your browser settings');
 }
 function testReminder() {
-  var m = remMessage();
+  REM.testN = (REM.testN || 0) + 1;
+  var m = remMessage(REM.testN);
   if (!remShowSystem(m)) showToast(m.body);
 }
 function renderReminderSettings() {
   var on = !!(CW.settings && CW.settings.reminder_enabled), ok = remAvailable();
   var t = $id('togRem'); t.setAttribute('aria-pressed', String(on)); t.textContent = on ? 'On' : 'Off'; t.disabled = !ok;
   $id('remTime').value = (CW.settings && CW.settings.reminder_time) || '20:00'; $id('remTime').disabled = !ok;
+  renderStylePicker();
   var perm = remPerm(), st = $id('remStatus');
   var msg;
   if (!ok) msg = 'Create an account to turn on reminders.';
@@ -5793,6 +6433,7 @@ function renderReminderSettings() {
 
 // ============================================================ BOOT
 (async function boot() {
+  try { initLanding(); } catch (e) { console.error(e); }
   try {
     await CW.connect();
     var restored = await CW.restoreSession();

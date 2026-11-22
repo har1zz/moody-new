@@ -4,6 +4,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>document.documentElement.classList.add("js")</script>
 <style>
 /* ============================================================
    DESIGN SYSTEM — CycleWise
@@ -1153,6 +1154,7 @@ h1, h2, h3, h4 { text-wrap: balance; }
 }
 :root[data-theme="dark"] .site-nav { background: rgba(26,22,18,0.92); }
 /*__JOURNEY_CSS__*/
+/*__LANDING_CSS__*/
 /*__EXTRA_CSS__*/
 </style>
 
@@ -1198,69 +1200,36 @@ h1, h2, h3, h4 { text-wrap: balance; }
 <!-- ========================================== VIEW: LANDING ========================================== -->
 <div class="view active" id="view-landing">
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-bg">
-      <div class="hero-orb hero-orb-1"></div>
-      <div class="hero-orb hero-orb-2"></div>
-      <div class="hero-orb hero-orb-3"></div>
-    </div>
-    <div class="hero-content">
-      <div class="hero-eyebrow">
-        <span class="hero-eyebrow-dot"></span>
-        Your cycle, understood
-      </div>
-      <h1>Know your body.<br><em>Trust your cycle.</em></h1>
-      <p class="hero-sub">A thoughtful platform for cycle tracking, menstrual health education, and genuine self-understanding — built for everyone who menstruates.</p>
-      <div class="hero-actions">
-        <button class="btn btn-primary btn-lg" onclick="showView('signup')">Start tracking for free</button>
-        <button class="btn btn-outline btn-lg" onclick="openGuest()">Explore the app</button>
-      </div>
-      <div class="hero-trust">
-        <span class="hero-trust-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          Private by design
-        </span>
-        <span class="hero-trust-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          No data selling
-        </span>
-        <span class="hero-trust-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          Medically responsible
-        </span>
-      </div>
-    </div>
-  </section>
+  <!--__LANDING_HERO-->
 
   <!-- PHASE OVERVIEW -->
   <section class="cycle-preview-section" id="how-it-works">
     <div class="container gutter">
-      <div style="text-align:center;max-width:560px;margin:0 auto 48px">
+      <div class="reveal" style="text-align:center;max-width:560px;margin:0 auto 48px">
         <div class="section-label">The cycle explained</div>
         <h2 class="section-title">Four phases, one body — understood.</h2>
         <p class="section-sub">Your menstrual cycle is more than a period. CycleWise helps you understand what's happening at every stage, without oversimplifying or overpromising.</p>
       </div>
       <div class="phases-grid" id="landingPhases">
-        <div class="phase-card" style="--phase-color:var(--rose);--phase-bg:var(--rose-bg)" onclick="selectPhaseCard(this)">
+        <div class="phase-card reveal" style="--phase-color:var(--rose);--phase-bg:var(--rose-bg)" onclick="selectPhaseCard(this)">
           <div class="phase-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="var(--rose)" opacity=".8"><circle cx="12" cy="12" r="10"/></svg></div>
           <div class="phase-day">Days 1–5 (varies)</div>
           <div class="phase-name">Menstrual</div>
           <p class="phase-desc">The cycle begins. The uterine lining sheds, estrogen and progesterone are low. Some people experience cramps, fatigue, or changes in mood — others feel very little.</p>
         </div>
-        <div class="phase-card" style="--phase-color:var(--terra);--phase-bg:var(--terra-bg)" onclick="selectPhaseCard(this)">
+        <div class="phase-card reveal" style="--phase-color:var(--terra);--phase-bg:var(--terra-bg)" onclick="selectPhaseCard(this)">
           <div class="phase-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--terra)" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
           <div class="phase-day">Days 1–13 (overlaps)</div>
           <div class="phase-name">Follicular</div>
           <p class="phase-desc">Begins day one and continues after bleeding ends. FSH stimulates follicle development, estrogen rises, and the uterine lining rebuilds. Many people notice a gradual shift in energy.</p>
         </div>
-        <div class="phase-card" style="--phase-color:var(--sage);--phase-bg:var(--sage-bg)" onclick="selectPhaseCard(this)">
+        <div class="phase-card reveal" style="--phase-color:var(--sage);--phase-bg:var(--sage-bg)" onclick="selectPhaseCard(this)">
           <div class="phase-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
           <div class="phase-day">Around days 13–15 (varies widely)</div>
           <div class="phase-name">Ovulation</div>
           <p class="phase-desc">An LH surge triggers egg release. Timing differs between individuals and cycles. CycleWise never claims to confirm ovulation from calendar data alone.</p>
         </div>
-        <div class="phase-card" style="--phase-color:var(--lavender);--phase-bg:var(--lav-bg)" onclick="selectPhaseCard(this)">
+        <div class="phase-card reveal" style="--phase-color:var(--lavender);--phase-bg:var(--lav-bg)" onclick="selectPhaseCard(this)">
           <div class="phase-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--lavender)" stroke-width="2"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></div>
           <div class="phase-day">After ovulation until next period</div>
           <div class="phase-name">Luteal</div>
@@ -1270,51 +1239,52 @@ h1, h2, h3, h4 { text-wrap: balance; }
     </div>
   </section>
 
+  <!--__LANDING_PREVIEW-->
   <!-- FEATURES -->
   <section class="features-section">
     <div class="container gutter">
-      <div style="max-width:520px">
+      <div class="reveal" style="max-width:520px">
         <div class="section-label">What CycleWise offers</div>
         <h2 class="section-title">More than a calendar. A genuine companion.</h2>
         <p class="section-sub">Every feature is built with your privacy, your individuality, and your wellbeing in mind.</p>
       </div>
       <div class="features-grid">
-        <div class="feature-card">
+        <div class="feature-card reveal">
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           </div>
           <h3>Honest predictions</h3>
           <p>Period predictions based on your own history — not a fixed 28-day assumption. Always labeled as estimates, with confidence shown clearly.</p>
         </div>
-        <div class="feature-card">
+        <div class="feature-card reveal">
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           </div>
           <h3>Daily check-ins</h3>
           <p>Log moods, symptoms, energy and flow in under a minute. No pressure, no required fields — only what helps you understand your patterns.</p>
         </div>
-        <div class="feature-card">
+        <div class="feature-card reveal">
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
           </div>
           <h3>Hormone education</h3>
           <p>Learn what estrogen, progesterone, FSH and LH actually do — without oversimplification or anxiety-inducing language.</p>
         </div>
-        <div class="feature-card">
+        <div class="feature-card reveal">
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
           </div>
           <h3>Personal insights</h3>
           <p>Spot your own patterns across cycles. Insights only come from your logged data — never fabricated or assumed from general population patterns.</p>
         </div>
-        <div class="feature-card">
+        <div class="feature-card reveal">
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
           <h3>Partner education</h3>
           <p>A dedicated, respectful education space for partners who want to understand and support — without accessing your private data.</p>
         </div>
-        <div class="feature-card">
+        <div class="feature-card reveal">
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
@@ -1328,7 +1298,7 @@ h1, h2, h3, h4 { text-wrap: balance; }
   <!-- PARTNER SECTION -->
   <section class="partner-section" id="partner-landing">
     <div class="container gutter">
-      <div class="partner-inner">
+      <div class="partner-inner reveal">
         <div>
           <div class="section-label">For partners & supporters</div>
           <h2 class="section-title">Understand without assumptions.</h2>
@@ -1365,10 +1335,10 @@ h1, h2, h3, h4 { text-wrap: balance; }
         <p class="section-sub">Health information is personal. CycleWise is built so that you stay in control of yours.</p>
       </div>
       <div class="priv-grid">
-        <div class="priv-card"><h3>Only you can see it</h3><p>What you log is stored in your account and protected so that only you can read it.</p></div>
-        <div class="priv-card"><h3>Never sold</h3><p>Your data isn’t sold, and CycleWise doesn’t use advertising trackers.</p></div>
-        <div class="priv-card"><h3>Sharing is opt-in</h3><p>Partner sharing is off by default and needs your explicit consent.</p></div>
-        <div class="priv-card"><h3>Export or delete anytime</h3><p>Download everything you’ve logged, or permanently delete your account, from Settings.</p></div>
+        <div class="priv-card reveal"><h3>Only you can see it</h3><p>What you log is stored in your account and protected so that only you can read it.</p></div>
+        <div class="priv-card reveal"><h3>Never sold</h3><p>Your data isn’t sold, and CycleWise doesn’t use advertising trackers.</p></div>
+        <div class="priv-card reveal"><h3>Sharing is opt-in</h3><p>Partner sharing is off by default and needs your explicit consent.</p></div>
+        <div class="priv-card reveal"><h3>Export or delete anytime</h3><p>Download everything you’ve logged, or permanently delete your account, from Settings.</p></div>
       </div>
       <button class="btn btn-outline" type="button" onclick="openInfo('privacy')">Read the privacy summary</button>
     </div>
@@ -1377,7 +1347,7 @@ h1, h2, h3, h4 { text-wrap: balance; }
   <!-- CTA -->
   <section class="cta-section">
     <div class="container gutter">
-      <div class="cta-box">
+      <div class="cta-box reveal">
         <h2>Your cycle is your own.<br>Start understanding it.</h2>
         <p>Free to use. Private by default. No tracking of your health data for advertising.</p>
         <button class="btn btn-white btn-lg" onclick="showView('signup')">Create your account</button>

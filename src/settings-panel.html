@@ -46,7 +46,10 @@
               <label class="form-label" for="remTime">Reminder time</label>
               <input class="form-input" id="remTime" type="time" value="20:00" onchange="saveReminderTime()">
             </div>
-            <p class="set-note" id="remStatus" role="status"></p>
+            <div class="form-label" style="margin-top:18px" id="remStyleLabel">Reminder style</div>
+            <div class="style-chips" id="remStyles" role="radiogroup" aria-labelledby="remStyleLabel"></div>
+            <p class="set-note rem-preview" id="remPreview" aria-live="polite"></p>
+            <p class="set-note" id="remStatus" role="status" style="margin-top:14px"></p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
               <button class="btn btn-outline" type="button" id="remPermBtn" onclick="enableDeviceNotifs()" hidden>Allow device notifications</button>
               <button class="btn btn-outline" type="button" id="remTest" onclick="testReminder()">Send a test reminder</button>

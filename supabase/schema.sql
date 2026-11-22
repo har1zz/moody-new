@@ -165,3 +165,11 @@ grant  execute on function public.delete_my_account() to authenticated;
 -- Upgrade path for databases created before daily reminders were added.
 alter table public.cycle_settings add column if not exists reminder_enabled boolean not null default false;
 alter table public.cycle_settings add column if not exists reminder_time text not null default '20:00';
+
+-- Reminder tone (sweet / funny / calm / motivating)
+alter table public.cycle_settings add column if not exists reminder_style text not null default 'sweet';
+do $$ begin
+  if not exists (select 1 from pg_constraint where conname = 'cycle_settings_reminder_style_chk') then
+    alter table public.cycle_settings add constraint cycle_settings_reminder_style_chk check (reminder_style in ('sweet','funny','calm','motivating'));
+  end if;
+end $$;
